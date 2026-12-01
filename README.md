@@ -12,7 +12,7 @@
   <strong>
     <a href="#one-line-install">Install</a> |
     <a href="./skills/advise-project-approach/SKILL.md">Skill source</a> |
-    <a href="#whats-new-in-v072">What's new in v0.7.2</a> |
+    <a href="#whats-new-in-v080">What's new in v0.8.0</a> |
     <a href="#demo">Examples</a> |
     <a href="#evaluation">Tests &amp; evidence</a> |
     <a href="./CHANGELOG.md">Changelog</a> |
@@ -54,15 +54,15 @@ The runtime skill spec lives in [skills/advise-project-approach/SKILL.md](./skil
 
 Everything else in this repo exists to package, explain, test, or distribute that skill.
 
-## What's New in v0.7.2
+## What's New in v0.8.0
 
-v0.7.2 addresses concrete failures found by independent audits, adversarial package tests, and repeated model evaluations.
+v0.8.0 asks for empirical proof where a recommendation rests on a comparison.
 
-- Adds no-clobber and recovery checks for advice that changes user data, plus stronger concurrency-test guidance.
-- Keeps private project details out of public research queries and stops research after an inconclusive follow-up.
-- Clarifies project-stage routing, accepted intake unknowns, safety prerequisites, and requested answer limits.
-- Hardens YAML/metadata, archive integrity, release consistency, and failed-build handling, with permanent regression tests.
-- Preserves failures, mixed baseline comparisons, and post-fix evidence in a [dedicated audit report](./evals/results/2026-08-31-rigorous-audit/REPORT.md).
+- Sorts each claim that carries a recommendation as observed, reported, or reasoned, and marks a recommendation that rests only on reasoning as provisional.
+- Requires "faster", "cheaper", "simpler", and "scales" to come with a measurement and its conditions, or the words "not measured".
+- Prefers a small named experiment, with its cost and the result that would change the choice, to a longer argument when two options are close. The read-only boundary still holds: the experiment is proposed, and run only with permission.
+- Suggests plain proof wording for briefs to other agents, labeled as a practitioner's habit that this skill has not measured.
+- Adds two eval cases and a [small forward test](./evals/results/2026-12-01-v0.8.0-forward-test/REPORT.md): one run per condition, graded by the author. One case showed a modest difference over the previous release and a longer answer; the other showed none.
 
 See the [full changelog](./CHANGELOG.md) for earlier versions.
 
@@ -139,7 +139,7 @@ Download the packaged skill:
 
 Or install from the GitHub release:
 
-[Download the v0.7.2 release asset](https://github.com/AaravKashyap12/advise-project-approach/releases/download/v0.7.2/advise-project-approach.skill)
+[Download the v0.8.0 release asset](https://github.com/AaravKashyap12/advise-project-approach/releases/download/v0.8.0/advise-project-approach.skill)
 
 #### Skill UI
 

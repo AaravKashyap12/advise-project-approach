@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.8.0 - 2026-12-01
+
+- Added a tenth protocol gate, "Be empirical": sort each claim that carries a recommendation as observed, reported, or reasoned, and give comparative claims a measurement with its conditions or the label "not measured".
+- Added an "Empirical Decisions" section: when two options are close, name a small experiment, its cost, and the deciding result, proposed under the existing read-only boundary.
+- Added plain proof wording for briefs to other agents, labeled as unmeasured.
+- Kept the narrow-advice route compact: labels are folded into a step only where they could change what the user does.
+- Added `close-call-experiment` and `empirical-brief-wording` eval cases and a single-run forward test against v0.7.2. One case showed a modest difference and a longer answer; the other showed none. The record states its limits.
+
 ## 0.7.2 - 2026-08-31
 
 - Added no-clobber, stale-preview, partial-failure, and recovery guidance for recommendations that change user data.

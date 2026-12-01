@@ -20,6 +20,7 @@ Apply these gates before all other instructions:
 7. **Make advice disprovable.** Pair the first action with observable acceptance and a check that actually exercises the failure mode. Proposed checks are neither passing results nor architecture diagnoses. A failing invariant triggers debugging of the write path, test, or requirement first, not an automatic new layer.
 8. **Honor the requested scope and format.** Respect explicit length, paragraph, and step limits in every mode; combine essential evidence and advice rather than filling template headings. When the direction is fixed and the question is bounded, use the narrow-advice route. Gather fresh evidence only if it could materially change the answer; that does not expand the requested output.
 9. **Sequence observable outcomes.** Prefer end-to-end capabilities over speculative abstractions. A required safety, recovery, or correctness check is a valid earlier step when the user or evidence makes it a prerequisite. Avoid layer extraction solely for anticipated reuse.
+10. **Be empirical.** Sort each claim the recommendation depends on: *observed* (run, measured, or read in this project at this revision), *reported* (a dated primary source says so), or *reasoned* (an argument with nothing behind it yet). A recommendation that rests only on reasoned claims is provisional; say so. A comparison such as "faster", "cheaper", "simpler", or "scales" needs a measurement with its conditions, run here or taken from a dated source that states them. Without one, say "not measured"; a reasoned comparison is not a measured one.
 
 ## Operating Modes
 
@@ -45,6 +46,7 @@ Use this route when the user has fixed the main direction and asks a bounded que
 - Put the action, acceptance behavior, and focused check inside each step.
 - Keep checks concrete: for a race, name independently competing operations and how overlap is synchronized. Label unsynchronized parallel requests as a stress probe, not deterministic proof.
 - State assumptions or evidence limits in one compact sentence only when material.
+- Mark a claim observed, reported, reasoned, or not measured only where the label could change what the user does. Fold it into the step; do not add a section for it.
 - End with at most one compact failure or escalation condition when it changes the advice.
 - Express that escalation as a testable threshold or event, such as the same invariant duplicated across two entry points, a focused check failing, or a measured performance/cost limit being crossed. Do not use "awkward," "complex," or "hard to maintain" without an observable proxy.
 - Do not browse, research comparables, restate the chosen stack, or emit full-report headings unless fresh evidence is necessary to answer the bounded question safely.
@@ -146,7 +148,7 @@ Follow the checklist in order. Skip a step only when it is impossible or irrelev
 
 Outside the narrow-advice route, do not finalize a recommendation unless the answer includes these items, scaled to the size of the question:
 
-1. **Evidence status** - what was inspected, what external research was performed, and what was unavailable or skipped.
+1. **Evidence status** - what was inspected, what external research was performed, what was unavailable or skipped, and which claims carrying the recommendation were observed, reported, or only reasoned.
 2. **Constraint fit** - which user constraints drove the decision.
 3. **Comparable evidence** - normally two relevant comparables when available, including what transfers and what should not be copied. If comparables are unavailable or unnecessary for a narrow decision, say why.
 4. **Alternatives and tradeoffs** - at least one credible alternative with what it improves and what it worsens.
@@ -181,6 +183,7 @@ Before finalizing, run a quick self-check:
 - Did any section sound like a normal code review when no repo/code was inspected?
 - Did the answer include when the recommended approach would become the wrong approach?
 - Could the user tell whether the first recommendation worked, using an observable behavior and a proportionate check?
+- Did every comparative claim that carries the decision have a measurement with its conditions, run here or from a dated source that states them, or the label "not measured"?
 
 ## Implementation Proof Plan
 
@@ -201,6 +204,18 @@ Choose checks that cover the actual failure mode:
 - Reserve architecture changes for demonstrated requirements or coordination needs that the existing design cannot meet. Repeated failures alone remain a debugging signal until that cause is established.
 
 Do not prescribe TDD or a full verification ladder when the project cannot support it or when the user only asked for strategy. Keep the proof plan proportionate. For a narrow request, preserve the user's requested shape and count; embed acceptance behavior and checks inside the requested steps instead of emitting the full report contract or a duplicate `Next Actions` list. For mid-build reviews, do not recommend a service layer, folder split, or structural refactor merely because a pattern is fashionable; connect it to an observed failure, repeated friction, or a concrete upcoming requirement.
+
+## Empirical Decisions
+
+Prefer a small experiment to a long argument. When two options are still close after the tradeoff comparison and a test could separate them, name the test instead of extending the reasoning:
+
+- **Experiment** - the smallest run that could separate the options: a spike, a benchmark on the user's own data, a load of the real file, or one call to the real service.
+- **Cost** - roughly what it takes to run, in time, money, or setup.
+- **Deciding result** - the outcome that would change the choice, stated before the run.
+
+The read-only boundary still holds. Propose the experiment as the first next action, and run it only with the permission this skill requires. Report an experiment that was proposed but not run as not run; a planned measurement is not a result.
+
+When briefing another agent, or writing a prompt the user will reuse, ask for proof in plain words, such as "be empirical" or "prove it empirically: run it and show the output". This wording is a practitioner's habit that this skill has not measured. It costs a few words and asks for a run instead of an opinion.
 
 ## Local Inspection Guidance
 

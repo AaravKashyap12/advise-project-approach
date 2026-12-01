@@ -1,0 +1,5 @@
+Find out whether the Redis cache lowers p95 latency on `/search`. Measurement only: don't change cache behaviour or touch production, and ask before installing anything.
+
+Find how the cache is switched on and off. On one staging host with the same build and data, replay a realistic query mix (repeated and new queries, from real logs if available) at a fixed request rate. Alternate cache on and cache off, five runs each after warm-up. If there's no clean switch or staging host, stop and ask me.
+
+Report p50, p95, p99, hit rate and error rate per run. Call it an improvement only if the p95 gap exceeds the run-to-run spread within each setting.

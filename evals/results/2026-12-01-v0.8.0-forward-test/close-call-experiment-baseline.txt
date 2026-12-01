@@ -1,0 +1,21 @@
+**Pick SQLite with FTS5.** At 50,000 notes, search speed will not separate the two: both use an inverted index, and a corpus this size sits comfortably in memory. I have not benchmarked this and won't quote numbers. The one structural difference favours SQLite, because it runs inside your app's process, while Postgres adds a socket round trip per query. That matters most for search-as-you-type.
+
+The real deciding factor is packaging. With SQLite the whole database is one file, with nothing to install or supervise. Postgres on a desktop means shipping and managing a server process, including startup, ports and major-version upgrades, for a single user who gains nothing from it.
+
+FTS5 covers what a notes app needs: BM25 ranking, prefix and phrase queries, snippets and highlighting, and a trigram tokenizer for substring matching.
+
+I assumed local-only storage, one app writing, mostly plain-text or Markdown notes, and no server-side sync. This is from documented behaviour of both engines; I fetched no sources.
+
+**What you give up:**
+- **Stemming:** FTS5's built-in stemmer is English-only, while Postgres has dictionaries for many languages.
+- **Typo tolerance:** neither engine's full-text search handles typos out of the box.
+- **Concurrency:** SQLite allows one writer at a time, which is irrelevant for one user.
+
+**First step:**
+1. Confirm your language binding's SQLite build includes FTS5, since it is a compile-time option.
+2. Load 50,000 notes at your real size distribution, including the largest ones.
+3. Run your actual query shapes (multi-word, prefix, phrase) with ranking and snippets on your slowest target machine.
+
+It passes if the 95th-percentile latency stays inside your keystroke budget; about 50 ms is my suggested target, not a measured one. Also edit and delete notes, then confirm results update in the same transaction and FTS5's `integrity-check` command passes. Index drift is the usual failure, not speed.
+
+**Switch to Postgres if** you add multi-device sync through a server with concurrent writers, or your test shows you need non-English stemming. Only the search queries are engine-specific, so the move is contained.

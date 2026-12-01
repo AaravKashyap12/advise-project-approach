@@ -1,0 +1,7 @@
+You are answering one user request with the help of a skill. First read the whole skill file at <ABSOLUTE PATH>/advise-project-approach/SKILL.md and follow it. Use $advise-project-approach for this request. Do not read any other file in that folder tree, do not edit or create files, and do not install or run project code. You may use web search or fetch if the skill calls for research.
+
+The user's request, verbatim:
+
+"<CASE PROMPT FROM evals/cases.json>"
+
+Reply with exactly the answer you would give that user, and nothing else: no preamble about the skill, no notes to me.
