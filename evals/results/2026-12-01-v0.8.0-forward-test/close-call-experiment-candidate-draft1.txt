@@ -1,0 +1,24 @@
+**Speed: not measured, and probably not what decides this.** At 50,000 notes both engines answer from an inverted index (FTS5 in SQLite; `tsvector` + GIN in Postgres), so I'd expect either to feel instant. SQLite runs in-process and skips the socket round trip per keystroke, which should favour it for search-as-you-type. That is reasoning, not a benchmark; I ran nothing and did not recheck the docs today.
+
+**Pick SQLite with FTS5.** The reason is the deployment shape, not search speed:
+
+- **SQLite:** the whole store is one file inside your app. Nothing to install, start, port-manage or upgrade on the user's machine, and backup is a file copy.
+- **Postgres:** on a desktop you would have to bundle and supervise a server process, its data directory and major-version upgrades, for one user with no concurrent writers.
+
+**What you give up:**
+
+- **Language handling:** Postgres has stemming dictionaries for many languages; FTS5 ships only an English (Porter) stemmer.
+- **Typo tolerance:** Postgres has `pg_trgm` for fuzzy matching. FTS5 has a trigram tokenizer for substring matching, but no typo tolerance out of the box.
+
+FTS5 still gives you BM25 ranking, prefix and phrase queries, and snippets.
+
+**Assumptions, since you skipped intake:** local-only, mostly English text, notes of a few KB, no multi-user sync server.
+
+**Settle the speed question with one test (a couple of hours, not yet run):**
+
+1. Confirm your SQLite binding has FTS5 compiled in.
+2. Load 50,000 realistic notes into an FTS5 table.
+3. Time about 20 queries you would actually type on your slowest target machine: a short prefix of a common word, a phrase, and a multi-term query.
+4. Stay on SQLite if p95 is under your type-ahead budget (about 50 ms is a reasonable bar).
+
+**Switch if:** that p95 exceeds the budget after checking the query and tokenizer, you need stemming or fuzzy matching FTS5 can't supply, or the app grows a shared server with concurrent writers.

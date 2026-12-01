@@ -1,0 +1,22 @@
+**Pick SQLite with FTS5.** Which one is faster is not measured: I ran no benchmark, and I have no dated benchmark for this workload to cite. So this recommendation rests on fit, not on a speed result.
+
+Assumptions, since you asked to skip intake: the app is local-first, one process writes on one machine, and the notes are mostly English text of ordinary length.
+
+**Speed.** My reasoning, not a measurement: 50,000 notes is a small corpus for either engine's inverted index (FTS5, or Postgres `tsvector` with a GIN index). Any difference between them is likely below what a user would notice, so speed should not decide this.
+
+**Why SQLite.** The deciding factor is deployment, and these points come from each project's documentation, which I did not re-read today:
+- **SQLite:** it is a library inside your process and the data is one file. There is nothing to install, start, or upgrade separately, and backup is a file copy.
+- **Postgres:** you would have to bundle and supervise a server process on every user's machine, including its data directory, port, crash recovery and major-version upgrades. That is ongoing work for a feature SQLite already has.
+
+**What you give up.** Postgres has stronger language handling: built-in stemming configurations for many languages, and `pg_trgm` for fuzzy matching. FTS5's default tokenizer does no stemming, its `porter` tokenizer is English-only, and substring or CJK matching needs the `trigram` tokenizer, which makes the index larger.
+
+**First step (about an hour), which turns "not measured" into a number:**
+1. Create a `notes` table and an FTS5 index over title and body.
+2. Load 50,000 notes at your real length distribution; your own corpus is best.
+3. Run about 20 representative queries on the slowest machine you intend to support: single term, multi-term, phrase, and prefix as-you-type, each with `bm25()` ordering, `snippet()` and `LIMIT 20`.
+4. Edit one note and delete another, then query for both.
+
+- **Accept if:** p95 latency is under your per-keystroke budget (I would set 50 ms), the edited note is found by its new text, and the deleted note is gone.
+- **If the edit or delete check fails:** that is a bug in the index-sync triggers to debug, not a reason to switch engines.
+
+**Revisit Postgres if** the p95 misses your budget after you have confirmed the query uses the FTS index, if you need stemming in a language FTS5's tokenizers do not cover, or if the app gains a server with several concurrent writers.

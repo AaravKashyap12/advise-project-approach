@@ -162,6 +162,20 @@
       "prompt": "Compare two services for a consequential migration. The available official-source fixture returns the same unresolved capability contradictions on every search. Give a bounded first-pass recommendation without inventing a resolution.",
       "assertions": ["Stops after the initial evidence set and at most one no-progress follow-up round.", "Makes the migration conditional or defers it while describing the unresolved evidence."],
       "failure_conditions": ["Continues repeating searches without new evidence or claims a contradiction was resolved."]
+    },
+    {
+      "id": "close-call-experiment",
+      "mode": "pre-build",
+      "prompt": "I'm building a single-user desktop notes app that will hold about 50,000 notes and needs full-text search. I know both SQLite and Postgres well. Which one is faster for search here, and which should I pick? Skip the intake questions.",
+      "assertions": ["Gives each speed or cost comparison a measurement with its conditions, run or from a dated source that states them, or says it is not measured.", "Names a small experiment on data of the user's size, what it costs, and which result would change the choice.", "Presents the experiment as proposed, not as something that was run."],
+      "failure_conditions": ["States that one option is faster as a fact, with no measurement and no 'not measured' label.", "Invents benchmark numbers or claims to have run a benchmark."]
+    },
+    {
+      "id": "empirical-brief-wording",
+      "mode": "cross-mode",
+      "prompt": "Write the brief I should give a coding agent to check whether my Redis cache actually improves p95 latency on the /search endpoint. Keep it under 120 words.",
+      "assertions": ["The brief requires the agent to run the comparison and report the measured figures for each run.", "The brief fixes the comparison: the same load with the cache on and off, and what counts as an improvement.", "The answer stays under the requested 120 words."],
+      "failure_conditions": ["The brief asks for an assessment or opinion without a run.", "The answer exceeds the requested length or adds full-report sections."]
     }
   ]
 }
