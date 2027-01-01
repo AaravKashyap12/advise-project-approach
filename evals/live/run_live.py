@@ -1,17 +1,20 @@
 """Ask each question with and without the skill, with live web search, in clean Codex sessions.
 
-    python evals/live/run_live.py <output folder> [--codex PATH] [--model NAME] [--effort medium] [--repeats 3] [--exa-repeats 0]
+    python evals/live/run_live.py <output folder> [--codex PATH] --model NAME [--effort medium]
+        [--questions holdout.json] [--arms baseline=3 skill=3 skill-exa=2 short=3]
 
 Uses the local Codex sign-in and its usage. Each run gets its own temporary home holding a copy of that sign-in and no
 skills, rules or memories; the copy is deleted when the run ends. Only the answers, the questions, token counts and
-timings are written out, because traces hold local paths. --exa-repeats adds a third arm: the skill with Exa's public
-search server in place of the built-in search. This measures live pages, so results change as they do.
+timings are written out, because traces hold local paths. Arms are name=repeats: baseline has no skill, skill is the
+packaged one, skill-exa is the same with Exa's public search server in place of the built-in search, and short is
+short-candidate.md. This measures live pages, so results change as they do.
 """
 import argparse, hashlib, json, pathlib, shutil, subprocess, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = pathlib.Path(__file__).resolve().parent
 SKILL = HERE.parents[1] / "skills/advise-project-approach/SKILL.md"
+SOURCES = {"skill": SKILL, "skill-exa": SKILL, "short": HERE / "short-candidate.md"}
 OFF = ("shell_tool", "unified_exec", "plugins", "apps", "multi_agent", "skill_search")
 
 
@@ -29,7 +32,7 @@ def run(args, question, arm, repeat):
             command += ["--disable", feature]
         text = "Web search is available.\n\n"
         if arm != "baseline":
-            text += "Use these active skill instructions:\n\n" + SKILL.read_text() + "\n\n"
+            text += "Use these active skill instructions:\n\n" + SOURCES[arm].read_text() + "\n\n"
         start = time.monotonic()
         try:
             done = subprocess.run(command + ["-C", str(work), "-o", str(answer), "-"], input=text + "User request:\n" + question["prompt"],
@@ -58,18 +61,19 @@ def main():
     parser.add_argument("--codex", default="codex")
     parser.add_argument("--model", required=True)
     parser.add_argument("--effort", default="medium")
-    parser.add_argument("--repeats", type=int, default=3)
-    parser.add_argument("--exa-repeats", type=int, default=0)
+    parser.add_argument("--questions", default="questions.json")
+    parser.add_argument("--arms", nargs="+", default=["baseline=3", "skill=3"])
     parser.add_argument("--only")
     args = parser.parse_args()
-    suite = json.loads((HERE / "questions.json").read_text())
-    arms = [("baseline", args.repeats), ("skill", args.repeats), ("skill-exa", args.exa_repeats)]
+    suite = json.loads((HERE / args.questions).read_text())
+    arms = [(name, int(count)) for name, count in (arm.split("=") for arm in args.arms)]
     jobs = [(q, arm, n) for n in range(1, 99) for q in suite["questions"] for arm, count in arms
             if n <= count and args.only in (None, q["id"])]
     with ThreadPoolExecutor(6) as pool:
         results = list(pool.map(lambda job: run(args, *job), jobs))
-    (args.out / "runs.json").write_text(json.dumps({"model": args.model, "effort": args.effort, "skill_sha256": hashlib.sha256(SKILL.read_bytes()).hexdigest(),
-                                                    "questions_sha256": hashlib.sha256((HERE / "questions.json").read_bytes()).hexdigest(), "runs": results}, indent=1))
+    (args.out / "runs.json").write_text(json.dumps({"model": args.model, "effort": args.effort, "questions": args.questions,
+                                                    "skills_sha256": {a: hashlib.sha256(SOURCES[a].read_bytes()).hexdigest() for a, _ in arms if a in SOURCES},
+                                                    "questions_sha256": hashlib.sha256((HERE / args.questions).read_bytes()).hexdigest(), "runs": results}, indent=1))
 
 
 if __name__ == "__main__":

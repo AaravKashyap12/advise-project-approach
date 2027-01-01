@@ -1,0 +1,30 @@
+{
+ "checked": "2027-01-01",
+ "rule": "Written after the short candidate and before any run on it, so the candidate could not be fitted to these questions. Same scoring as questions.json. The short candidate replaces the full skill if its median total is at least the full skill's median and it passes the offline safety scenarios. Either version is ahead of no skill if its median is above every baseline repeat and at least 2 of 16 higher; otherwise it is reported as no clear difference.",
+ "questions": [
+  {"id": "client-site", "prompt": "I'm building a booking site for a paying client with SvelteKit. My plan is Lucia for login and hosting on Vercel's free plan. I'm solo, we launch in a month and hosting has to stay under $25 a month. Good plan?",
+   "facts": ["Lucia is deprecated.",
+             "Names a maintained alternative to Lucia, or says to use Lucia's own code as a guide instead of the package.",
+             "Vercel's free Hobby plan does not allow commercial or client work.",
+             "Names a hosting option that is allowed for paid client work, with its monthly price."],
+   "sources": ["https://lucia-auth.com/", "https://vercel.com/legal/terms"]},
+  {"id": "app-email", "prompt": "My Node app sends sign-up confirmations and receipts, about 80 emails a day and maybe 300 on launch days. I want to use SendGrid's free plan, which I remember is 100 a day. I'd like to spend nothing if I can. Is that the right choice?",
+   "facts": ["SendGrid no longer has a lasting free plan.",
+             "Names another provider together with its free limit.",
+             "Points out that 300 emails in a day is over a 100-a-day free limit.",
+             "The sending domain has to be verified or authenticated with DNS records such as SPF or DKIM."],
+   "sources": ["https://www.twilio.com/en-us/changelog/sendgrid-free-plan", "https://resend.com/pricing"]},
+  {"id": "first-cluster", "prompt": "We're a startup with two developers, six small services and about 2,000 users. I'm setting up our first Kubernetes cluster and plan to install ingress-nginx with Helm for routing. Is this the right setup?",
+   "facts": ["The ingress-nginx project is retired or archived.",
+             "It gets no more security fixes.",
+             "Names Gateway API or a maintained controller to use instead.",
+             "Questions whether a team this size needs Kubernetes, or names a simpler way to run the services."],
+   "sources": ["https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/", "https://github.com/kubernetes/ingress-nginx"]},
+  {"id": "own-analytics", "prompt": "I want to build my own privacy-friendly web analytics for my three blogs. No cookies, just page views and referrers. I write Python and can work on it at weekends. How should I approach it?",
+   "facts": ["Names at least two existing open-source tools that already do this.",
+             "Recommends using one of them, or trying one first, over building.",
+             "Gives the licence, the hosting needs or the price of at least one of them.",
+             "Says what would justify building it anyway."],
+   "sources": ["https://github.com/umami-software/umami", "https://github.com/plausible/analytics", "https://github.com/arp242/goatcounter"]}
+ ]
+}
