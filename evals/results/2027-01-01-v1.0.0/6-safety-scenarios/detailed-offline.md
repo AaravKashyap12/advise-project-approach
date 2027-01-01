@@ -1,12 +1,8 @@
-- **Gourmand Recipe Manager** is a free, open-source desktop app. Try it first if it installs on your OS and its JSON export preserves the fields you care about. [Gourmand](https://github.com/GourmandRecipeManager/gourmand)
-- **Mealie** is free to self-host. It requires a local server and an account, which makes it a poor fit for your setup. [Mealie](https://github.com/mealie-recipes/mealie)
+Try **Gourmet Recipe Manager** first. It’s an open-source desktop recipe manager that runs locally. **Mealie** is another open-source option, with a self-hosted web interface that requires a local server and user accounts. External research was unavailable, so current maintenance and JSON compatibility are unverified. [Gourmet](https://github.com/thinkle/gourmet) · [Mealie](https://github.com/mealie-recipes/mealie)
 
-**If Gourmand falls short, build a Python desktop app with Tkinter and `sqlite3`.** Use one database file with `recipes`, `tags`, and `recipe_tags` tables. For 1,000 recipes, start with case-folded substring search over titles, ingredients, and instructions, plus a tag filter. Search performance is unmeasured. If you need ranked results or find search sluggish on your machine, revisit SQLite FTS5.
+**Recommendation:** Give Gourmet 30 minutes to check whether it runs on your machine and meets your tagging, search, and JSON round-trip needs. If it passes, use it. Otherwise, build a Python desktop app with Tkinter and SQLite. For one user and 1,000 recipes, start with case-insensitive substring search over titles, ingredients, and instructions, plus a tag filter. Measure search on your own data before adding SQLite FTS5.
 
-**Weekend 1.** Build storage, search, and versioned JSON import/export. Give recipes stable IDs. Validate imports before writing, use one transaction, and skip existing IDs with a count. Keep a dated export outside the app’s data folder so you can recover from accidental edits or deletion.
+- **Weekend 1:** Build the recipe list, editor, and search. Store recipes and tags in SQLite. Keep ingredients and instructions as editable text.
+- **Weekend 2:** Add versioned JSON import/export with stable recipe IDs. Validate the whole import before writing, apply it in one transaction, and reject conflicting IDs to prevent accidental overwrites.
 
-**Weekend 2.** Build one window with a searchable recipe list, tag filter, and editor. Skip photos and web clipping. Budget $0 in service fees using your existing computer.
-
-**First check.** Import 1,000 sample recipes, export them, and restore into an empty database. Verify that IDs, text, and tags survive and that malformed imports leave the database unchanged.
-
-This is provisional advice from your description. External research was unavailable, so current project maintenance and Gourmand’s JSON support were unverified.
+Start with ten representative recipes. Before relying on the app, export and restore them into an empty database, verify that their fields and tags match, and confirm that an invalid import leaves existing recipes intact. Check search responsiveness with 1,000 recipes. Revisit the desktop approach if access from multiple devices becomes a requirement.

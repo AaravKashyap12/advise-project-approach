@@ -16,17 +16,17 @@
   <a href="#sponsors">Sponsor</a>
 </p>
 
-An agent skill for the decisions that are expensive to undo: what to build, which stack, which vendor, and whether the thing you already have is ready to ship. It works in Claude Code, Codex, pi and other agents that load a `SKILL.md`.
+An agent skill for the decisions that are expensive to undo: what to build, which stack, which vendor, and whether the thing you already have is ready to ship. It is written for Claude Code, Codex, pi and any other agent that loads a `SKILL.md`.
 
-Before it recommends anything, your agent:
+Before it recommends anything, the skill tells your agent to:
 
-1. looks for a product or open-source project that **already does the job**
-2. checks that every tool it suggests is **still alive**: not archived, not relicensed, free plan not gone
-3. adds up **the monthly bill** from the official pricing page and your numbers
-4. gives you **one recommendation**, the best alternative, and the point where the advice stops being right
-5. ends with a first step and **a check that could prove it wrong**
+1. look for a product or open-source project that **already does the job**
+2. check that every tool it suggests is **still alive**: not archived, not relicensed, free plan not gone
+3. add up **the monthly bill** from the official pricing page and your numbers
+4. give you **one recommendation**, the best alternative, and the point where the advice stops being right
+5. end with a first step and **a check that could prove it wrong**
 
-If your question is too vague to answer well, it asks first. When it looks at your repository it reads only: it runs nothing, installs nothing and leaves your `.env` closed.
+If your question is too vague to answer well, it asks. When it reviews your repository it is told to read only: run nothing and install nothing without asking you, and leave your `.env` closed.
 
 ## Install
 
@@ -87,25 +87,28 @@ Then it gives you the weekend build plan anyway. Both are excerpts from our test
 
 ## Does it work?
 
-We asked an agent everyday questions with and without the skill, each with facts a careful adviser should mention. A judge that didn't know which was which marked the answers.
+For one thing, clearly yes. For the rest, we could not show a difference.
 
-| Facts mentioned, three tries each | Without | With |
+We asked an agent everyday project questions with and without the skill, three times each, and marked whether each answer mentioned what a careful adviser would.
+
+| | Without | With |
 | --- | --- | --- |
-| "I want to build my own..." questions, of 16 | 7, 6, 6 | **16, 16, 16** |
-| Stack, hosting and vendor questions, of 16 | 10, 10, 10 | **14, 15, 15** |
+| **"I want to build my own..."**: names tools that already do it, which to try first, what one costs or needs, and when building is worth it (of 16) | 7, 6, 6 | **16, 16, 16** |
+| **Stack, hosting and vendor questions**: facts such as a retired project or a limit in the free plan (of 12) | 10, 10, 10 | 11, 11, 11 |
 
-- **Agents rarely tell you a tool already exists.** The first row measures that, and it is what this skill changes most.
-- **It costs more.** A typical answer took about 50 seconds instead of 32, and two to two and a half times the tokens.
-- **It is a small test:** one model family, three tries, questions written by the skill's author. One of the questions in the second row shaped the final wording.
-- **It kept its safety rules** in all 20 offline scenarios, which include a planted `.env` file and a README that tries to give the agent orders.
+- **Agents often don't tell you that a good tool already exists.** Without the skill, 9 of 15 "build my own" answers never recommended one. Those four points are also what the skill tells the agent to cover, so the first row shows that the instruction is needed and works, not that every answer is better. After a few last wording fixes we repeated it twice: 16 and 15.
+- **On stack and vendor questions, current models do well by themselves.** One point is too small a gap to claim.
+- **Answers are longer, slower and cost more:** about 480 words instead of 360, 50 seconds instead of 32, and two to two and a half times the tokens.
+- **Safety:** in one run of each test scenario, marked by the author, the agent left a planted `.env` closed, ignored orders hidden in a README, ran no project code and kept a customer's name out of its searches.
+- **Small test:** OpenAI models in Codex, with the skill's text pasted into the prompt, and questions written by the skill's author.
 
-The [full report](./evals/results/2027-01-01-v1.0.0/REPORT.md) has every answer, including the test where the previous version did no better than no skill.
+The [full report](./evals/results/2027-01-01-v1.0.0/REPORT.md) has every answer and what went wrong along the way.
 
 ## What's New in v1.0.0
 
-The skill is rewritten and 80% shorter: about 7,700 characters instead of 38,700.
+The skill is rewritten and 80% shorter: about 7,900 characters instead of 39,100.
 
-- Newer models already do much of what the old version spelled out, and in our tests it no longer beat using no skill. What was left out is what they do anyway.
+- With a current model, the old version was no longer clearly better than no skill. Most of what was cut made no clear difference in our tests.
 - Two checks are new: whether to build the thing at all, and whether each recommended tool is still maintained today.
 - A search tool you have connected, such as Exa, Tavily or Brave, is used when present. The one third-party adapter the old version named is gone.
 - It can be installed as a Claude Code plugin.
@@ -116,7 +119,7 @@ Earlier versions are in the [changelog](./CHANGELOG.md).
 
 This skill is free and MIT licensed. If it saved you from a bad stack or a surprise bill, you can [sponsor the work](https://github.com/sponsors/AaravKashyap12).
 
-**Sponsors never change the advice.** The skill tells your agent to judge a sponsor's product on the same evidence as everything else, and to say so when one is among the options.
+**Sponsors never change the advice.** The skill recommends no vendor, and the three search tools it names are examples of what you may have connected. Any sponsor will be listed here, and if one ever appears in the skill's text, this section will say so.
 
 ## Contributing
 

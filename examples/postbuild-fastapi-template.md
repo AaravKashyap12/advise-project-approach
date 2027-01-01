@@ -1,5 +1,7 @@
 # Example: Post-Build FastAPI Template Review
 
+> Written for v0.x. It shows the kind of reasoning to expect; v1.0 answers are shorter, name existing tools first and do not use these headings.
+
 ## Prompt
 
 ```text

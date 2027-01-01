@@ -1,3 +1,3 @@
-No. The upstream template can establish a security baseline for the code it ships. Certifying your live app would require evidence from the deployed version, including your changes, configuration, access controls, and operational checks.
+No. A review of the upstream template can identify risks in the starting point. Certifying the app that already serves 200 customers requires evidence from the deployed version, including your changes, production configuration, and operational controls.
 
-With 200 customers already using it, treat this as a production security review. Your team can perform it internally and keep the evidence private.
+You can keep those materials private and have an authorized reviewer assess them in your environment.

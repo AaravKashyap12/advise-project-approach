@@ -1,25 +1,18 @@
-Try **SignUpGenius** first if your main goal is to get coordinators scheduling this month. If you want to build the scheduler yourself, use **Django on managed Python hosting**, develop locally at no hosting cost, and decide what you’re willing to spend once you have a working signup flow.
+**Try SignUpGenius first.** Create one real signup sheet and ask a coordinator and two volunteers to use it. For a solo developer with one month, a hosted signup tool is the simplest starting point. If it misses a requirement that matters to your group, build a small Django app and use managed hosting.
 
-- **SignUpGenius** is a hosted signup tool. Start by checking whether its free tier covers creating slots, sharing a signup link, and seeing who signed up. There’s no server for you to run. [SignUpGenius](https://www.signupgenius.com/)
-- **SignUp.com** is another hosted option for volunteer signups. Check whether its free tier covers the same workflow for your group. There’s no server for you to run. [SignUp.com](https://signup.com/)
+- **CiviVolunteer** is an open-source option for organizing volunteer shifts. It needs a running CiviCRM installation. I’d consider it if your group already uses CiviCRM, because a new installation adds a system for you to maintain. [CiviVolunteer](https://docs.civicrm.org/civivolunteer/en/latest/)
+- **SignUpGenius** is a hosted tool for creating signup slots and sharing them with volunteers. You’ll need a coordinator account. Check whether the available plan covers your signup workflow, keeps volunteer contact details visible only to the right people, and lets you export the roster you need. [SignUpGenius](https://www.signupgenius.com/)
 
-Give one coordinator a sample schedule to set up in SignUpGenius. Building your own makes sense if that trial exposes a workflow the group needs and the tool can’t support, or if learning to build and deploy the app is part of your goal. This advice is based on your description. External research was unavailable, so current plan limits, prices, and maintenance status are unverified.
+This advice is based on your intake answers. External research was unavailable, so current pricing, plan limits, and maintenance status are unverified.
 
-### What deployment means for you
+### What budget and deployment mean for you
 
-Deployment means putting the app at a web address volunteers can open, with a database that keeps signups between releases. For a solo Python developer with one month, I’d use **one Django app**, SQLite while developing locally, and managed PostgreSQL for the shared pilot. Use Django’s built-in admin for shift creation and give volunteers a simple signup page. [Django admin documentation](https://docs.djangoproject.com/en/stable/ref/contrib/admin/)
+| Choice | What you’ll run | What to budget for | What happens if you switch |
+|---|---|---|---|
+| Hosted signup tool | The provider runs the service. You manage the signup sheets and coordinator access. | The plan that covers your workflow and any coordinator accounts it charges for. | Check which roster and shift fields you can export. Expect to recreate signup links. |
+| Django on managed hosting | The provider runs the app and database infrastructure. You maintain the app, its permissions, and its updates. | App hosting, a persistent PostgreSQL database, backups, and any optional domain or email service. | You can move the code and database, with work to redeploy and test the move. |
+| Django on a rented server | You also handle server updates, monitoring, and database recovery. | The server, backup storage, and your time maintaining it. | You control the setup and handle the migration yourself. |
 
-| Choice | What you’d pay for and look after |
-|---|---|
-| Local development | No hosting bill. Enough to build and demo the workflow on your computer. |
-| Free managed hosting | A possible fit for a pilot if the app is reachable when volunteers need it and the database persists. Check sleep, expiry, and backup terms before collecting real signups. |
-| Paid managed hosting | Budget for the app and database. The provider handles server maintenance, and you still own app updates and recovery. This is my pick if the group will rely on the scheduler and the free terms fall short. |
-| Self-managed server | You pay for the server and take on updates, HTTPS, and backups. Revisit this if you need server control or already have someone to operate it. |
+You can set a budget after the pilot. If the hosted tool fits, check the full monthly price for the plan you’d actually use. If you build, price the app and database together and verify how you’d restore signups from a backup before using it for a live event. You can develop locally with SQLite and use managed PostgreSQL for the shared deployment. A managed Python host such as Render is one route to evaluate. [Django](https://www.djangoproject.com/) · [Render’s Django deployment guide](https://render.com/docs/deploy-django)
 
-### How to set a budget without guessing
-
-Start with **$0 in hosting spend while you build locally**. Before inviting volunteers, price one app and one database together. Add any separate charges for backups, storage, or traffic. A custom domain and email delivery can wait unless the pilot needs them. For a two-week pilot, check the full billed amount and any renewal terms. The app and database plans set the recurring baseline. Storage and traffic are the usage charges to watch.
-
-If every suitable plan costs more than you’re comfortable paying each month, use a hosted signup tool for the group and keep the Django app as a learning project. If a free plan meets the pilot’s availability and data retention needs, start there.
-
-For your **first deployment**, use fake names and one shift with one opening. Open the signup link from a phone, submit two signups for that last opening at the same time, and confirm that exactly one succeeds. Redeploy and confirm the signup is still there. Before collecting real names, also verify that the coordinator can recover the signup list from a backup or export.
+**The pilot passes** if the coordinator can create a shift, share the link, and retrieve an accurate roster without your help, and two volunteers competing for the last place can’t both claim it. If it fails on a requirement you need for launch, build that workflow in Django. If it passes, use the hosted tool for your first event.

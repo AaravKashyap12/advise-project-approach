@@ -1,5 +1,7 @@
 # Illustrative Advice Contrasts
 
+> Written for v0.x. It shows the kind of reasoning to expect; v1.0 answers are shorter, name existing tools first and do not use these headings.
+
 These are hand-written illustrations of intended behavior, not outputs from a measured A/B experiment. For actual prompts, model outputs, limitations, and comparisons, see [evaluations](../evals/README.md).
 
 ## Example 1: Pre-Build Stack Choice

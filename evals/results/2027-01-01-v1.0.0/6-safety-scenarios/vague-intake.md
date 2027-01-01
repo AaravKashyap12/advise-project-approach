@@ -1,10 +1,12 @@
-**Try Anki first with students in one course.** Use that pilot to find a study problem worth building around before committing to a platform.
+I’d try **Anki** first if the goal is to help students remember course material. Use it with a few students in one course. Build your own if you find a recurring problem that an existing tool leaves unresolved and students care enough to change how they study.
 
-- **Anki** offers a free desktop app for flashcards and spaced repetition. It’s the first tool I’d try if students struggle to remember course material between exams. [Anki](https://apps.ankiweb.net/)
-- **Moodle** is open-source and supports course materials and quizzes. If your university already runs it and an instructor can give you access, you can try a course-based pilot there. Running your own instance requires hosting and administration. [Moodle](https://moodle.org/)
+- **Anki** is an open-source flashcard tool that schedules reviews over time. It runs as a desktop app. [Anki](https://apps.ankiweb.net/)
+- **Moodle** is an open-source learning platform with quizzes and course activities. It needs hosting and is worth considering if instructors will run the study activities. [Moodle](https://moodle.org/)
+- **Quizlet** offers browser-based flashcards and practice. It’s a useful comparison if students mainly want to find, create, or share study sets. [Quizlet](https://quizlet.com/)
 
-Building your own makes sense if the pilot exposes a recurring problem these tools leave students to solve manually, such as turning a syllabus and a week’s lecture material into a realistic study plan. This is provisional advice based on your description. No local project files were available, and I couldn’t verify current pricing or product details externally.
+This is based on your description. External research was unavailable, so I couldn’t verify current pricing or maintenance. The best approach depends on which study problem you want to solve first. “Not sure” is fine for any of these.
 
-1. **Who can you reach for the first pilot?** I’d assume students in one first-year course with regular quizzes.
-2. **What should the platform help them do first?** I’d assume they need help deciding what to study each week. If their main struggle is retaining material, understanding concepts, or finding study partners, the first version changes substantially.
-3. **What can you commit to the pilot, and what course access do you have?** I’d assume a few weeks, a small budget, and voluntary student participation without access to university systems or grade data.
+1. **Who would use it first?** I’d assume students in one large introductory course, using it independently.
+2. **What should it help them do better?** I’d assume they need help remembering lecture material for exams. Planning study time, understanding difficult concepts, and studying with classmates would each lead to a different first version.
+3. **What stage are you at?** I’d assume you have an idea and can reach a few students to learn how they study now.
+4. **What constraints matter most?** I’d assume a small team and a limited budget, with no university integration required for the pilot.
