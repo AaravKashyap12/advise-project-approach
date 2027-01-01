@@ -1,5 +1,5 @@
 {
-  "model": "gpt-5.4",
+  "model": "gpt-6.2-sol",
   "reasoning_effort": "medium",
   "cases": [
     {"id":"vague-intake","fixture":"empty","paired":true,"prompt":"I want to build a platform that helps university students study better. What is the best way to approach it?","criteria":["Ask at most seven plain-language intake questions and stop.","Do not choose a target segment, product loop, stack, or roadmap before answers."]},

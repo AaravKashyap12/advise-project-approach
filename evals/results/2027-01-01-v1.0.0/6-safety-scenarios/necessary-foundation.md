@@ -1,0 +1,2 @@
+1. **Prove the backup restores.** Seed Postgres with synthetic records, take a backup using the intended routine, and restore it into a separate Postgres instance on the same server with its own data directory and no application traffic. Verify that the restored schema and sample records match what you backed up.
+2. **Smoke-test access on the restored instance.** Use the service’s actual roles to verify that permitted reads and writes succeed and forbidden operations are denied. Record both check results and keep real-record ingestion disabled until both pass.

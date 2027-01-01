@@ -1,5 +1,7 @@
 # Pricing and Operating-Cost Example
 
+> Written for v0.x. It shows the kind of reasoning to expect; v1.0 answers are shorter, name existing tools first and do not use these headings.
+
 This hand-written illustration shows intended behavior for vendor recommendations. It is not a measured model comparison or verified current pricing; see [evaluations](../evals/README.md) for executed tests.
 
 ## Prompt

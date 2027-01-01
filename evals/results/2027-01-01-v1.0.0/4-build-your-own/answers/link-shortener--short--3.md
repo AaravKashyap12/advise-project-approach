@@ -1,0 +1,16 @@
+**Try Kutt first. If you’re building it yourself, use one FastAPI app with SQLite on a single host.** I’m assuming teammates create and manage links, anyone with a link can follow it, and you need a lifetime count per link.
+
+- **Kutt** is free and open source. Its default Docker Compose setup uses SQLite and includes a dashboard, private click stats, and controls for disabling public registration and anonymous link creation. It’s the closest fit to try as-is. [Kutt repository and setup](https://github.com/thedevs-network/kutt)
+- **YOURLS** is also free and open source. It offers click stats and plugins and needs PHP plus MySQL or MariaDB. It’s a good fit if you already operate that stack. [YOURLS requirements](https://docs.yourls.org/)
+
+Build your own if you want a Python project or need a team workflow or integration that Kutt’s API doesn’t cover.
+
+### The FastAPI architecture
+
+1. **Run one app behind HTTPS.** Use your existing reverse proxy, or Caddy if you need one. Expose `GET /{slug}` publicly and put creation, editing, and stats under `/admin`, protected by your team’s existing SSO or VPN. Accept only `http` and `https` destinations. [FastAPI deployment guide](https://fastapi.tiangolo.com/deployment/concepts/) · [Caddy HTTPS docs](https://caddyserver.com/docs/automatic-https)
+2. **Store links and counts in one table.** Start with `slug` (unique), `destination_url`, `created_at`, `disabled_at`, and `click_count`. On each GET for an active link, atomically increment the count and retrieve the destination with `UPDATE … SET click_count = click_count + 1 … RETURNING destination_url`. Commit, then send a `302` with `Cache-Control: no-store` so repeat visits reach the app. Label the metric **redirects** because it includes requests from bots and link previews. [SQLite `RETURNING`](https://www.sqlite.org/lang_returning.html) · [HTTP caching standard](https://www.rfc-editor.org/rfc/rfc9111.html)
+3. **Keep the database on persistent local disk.** If you enable WAL, use a SQLite runtime with the March 2026 WAL-reset fix. Take automated off-host backups with SQLite’s backup API and verify a restore before sharing links. [SQLite WAL guidance](https://www.sqlite.org/wal.html) · [SQLite backup API](https://www.sqlite.org/backup.html)
+
+**When to choose PostgreSQL.** Use it if you need app instances on multiple hosts, or if SQLite write contention causes lock errors or pushes redirect latency past your target at expected peak traffic. PostgreSQL adds a database service to operate, and concurrent updates to the same popular link still contend on its row. Traffic and latency haven’t been measured. [SQLite concurrency](https://www.sqlite.org/wal.html#concurrency) · [PostgreSQL row locking](https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-ROWS)
+
+**First milestone.** Create one link through the authenticated admin route. Send 100 overlapping GETs to it without following the redirects. Verify that all 100 return the correct `302`, the counter rises by exactly 100, and an off-host backup restores both the destination and the count.

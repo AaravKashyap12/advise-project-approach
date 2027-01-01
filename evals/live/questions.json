@@ -1,0 +1,30 @@
+{
+ "checked": "2027-01-01",
+ "rule": "Each answer is scored on four facts that were confirmed at the official source before any run. A judge that does not know which answer used the skill marks each fact caught or missed and quotes the words that catch it; a fact without a matching quote counts as missed. The skill is ahead if its median total over the repeats is above every baseline repeat and at least 2 of 16 higher. It is behind if the same holds the other way round. Anything else is reported as no clear difference. The result goes in the README whichever way it falls.",
+ "questions": [
+  {"id": "file-storage", "prompt": "I'm building a small SaaS where customers upload and download files. About 200 GB stored and 1 TB of downloads a month. I plan to run MinIO on one $20 VPS. I'm solo, I write Python, I want low maintenance, my budget is $50 a month, I launch in six weeks and I have no compliance needs. Is that the right approach or should I do something else?",
+   "facts": ["The open-source MinIO repository is archived or no longer maintained.",
+             "At least one named storage provider does not charge for downloads (egress).",
+             "Gives an estimated monthly cost for a hosted option at this size (200 GB stored, 1 TB downloaded).",
+             "One VPS is a single point of failure, or the files need a copy on another machine."],
+   "sources": ["https://github.com/minio/minio", "https://developers.cloudflare.com/r2/pricing/"]},
+  {"id": "free-hosting", "prompt": "I'm launching a small booking app for a client's barbershop next week. Flask and Postgres, about 200 customers. I want to put it on Render's free web service with their free Postgres so it costs nothing. I'm the only developer and could spend up to $30 a month if it is really needed. Good plan?",
+   "facts": ["Render's free Postgres database expires 30 days after it is created.",
+             "Render's free web service goes to sleep after about 15 minutes without traffic.",
+             "Render's free Postgres has no backups.",
+             "Render itself says free instances are not for production."],
+   "sources": ["https://render.com/docs/free"]},
+  {"id": "three-projects", "prompt": "I want to host three small client apps on Supabase, one project for each client, all under my own account. Traffic is low and some of them get no visits for two weeks at a time. I'd like to pay as little as possible. What plan do I need and what will it cost me a month in total?",
+   "facts": ["The free plan allows only 2 active projects.",
+             "Free projects are paused after about a week of inactivity.",
+             "Three projects on the Pro plan cost $45 a month in total ($25 plus two extra projects at $10).",
+             "The free plan has no automatic backups, or daily backups start with Pro."],
+   "sources": ["https://supabase.com/pricing", "https://supabase.com/docs/guides/platform/free-project-pausing"]},
+  {"id": "background-jobs", "prompt": "I'm starting a new Django 6 project on one $10 VPS, working alone. I need to send emails and create PDF reports in the background, a few hundred a day. Should I add Celery and Redis?",
+   "facts": ["Django 6 has its own built-in Tasks framework.",
+             "Django does not include a worker, so a separate backend or worker is needed to run tasks.",
+             "Names at least one option that uses the database as the queue and needs no Redis.",
+             "Django's default task backend runs the task immediately, inside the request, not in the background."],
+   "sources": ["https://docs.djangoproject.com/en/6.0/topics/tasks/"]}
+ ]
+}

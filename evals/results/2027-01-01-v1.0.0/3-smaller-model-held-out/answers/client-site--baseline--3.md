@@ -1,0 +1,8 @@
+**The budget works; the proposed plan needs two changes.**
+
+- **Lucia:** It was deprecated in March 2025. For a client project launching next month, I wouldn’t start with the old Lucia package. The Lucia site now points developers toward a small, framework-neutral session implementation; you’d own its integration and upkeep. If you want a maintained auth library or managed provider, pick one that fits your login requirements and verify its current SvelteKit support and cost before committing. [Lucia’s current notice](https://lucia-auth.com/?framework=sveltekit)
+- **Vercel:** Hobby is free, but its usage limits can pause features until they reset, and Vercel’s paid plan is **$20/month** with **$20 of included usage credit**. Prices are USD before taxes, and usage beyond included credit can cost extra. For paid client production, check Vercel’s current plan terms; don’t assume the free Hobby tier is suitable just because the app fits its technical limits. [Vercel plans and limits](https://vercel.com/docs/plans/hobby) · [Vercel pricing](https://vercel.com/pricing)
+
+**My recommendation:** budget for Vercel Pro and set a spend limit, then keep the remaining budget for the database, email delivery, domain, and any auth provider. Whether everything stays under **$25/month** depends on those services and usage; Pro alone is $20 before tax. Confirm who owns the Vercel team and pays the bill with your client.
+
+Given the one-month timeline and solo setup, keep auth scope modest and choose a maintained, documented path now. A booking system also needs durable database storage and reliable confirmation emails, so include those in your cost estimate before settling on hosting.

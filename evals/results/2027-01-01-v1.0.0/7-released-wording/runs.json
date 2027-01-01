@@ -1,0 +1,123 @@
+{
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "questions": "build-own.json",
+ "skills_sha256": {
+  "skill": "9f2b9ca281a235118c51b8da85b8887fff23f238d9fd3826227f78a1f9ad2d08"
+ },
+ "questions_sha256": "ae4be30f913d4a671ae44b207ecef924a5db3513480683f90e0f24ce0e05593f",
+ "runs": [
+  {
+   "run": "uptime-monitor--skill--1",
+   "exit": 0,
+   "seconds": 49,
+   "words": 418,
+   "searches": 3,
+   "tokens": {
+    "input_tokens": 28665,
+    "cached_input_tokens": 3840,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1050,
+    "reasoning_output_tokens": 344
+   }
+  },
+  {
+   "run": "link-shortener--skill--1",
+   "exit": 0,
+   "seconds": 55,
+   "words": 431,
+   "searches": 5,
+   "tokens": {
+    "input_tokens": 32806,
+    "cached_input_tokens": 3840,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1309,
+    "reasoning_output_tokens": 505
+   }
+  },
+  {
+   "run": "password-store--skill--1",
+   "exit": 0,
+   "seconds": 54,
+   "words": 406,
+   "searches": 4,
+   "tokens": {
+    "input_tokens": 36861,
+    "cached_input_tokens": 3840,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1269,
+    "reasoning_output_tokens": 514
+   }
+  },
+  {
+   "run": "booking-page--skill--1",
+   "exit": 0,
+   "seconds": 68,
+   "words": 302,
+   "searches": 3,
+   "tokens": {
+    "input_tokens": 30307,
+    "cached_input_tokens": 3840,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 834,
+    "reasoning_output_tokens": 277
+   }
+  },
+  {
+   "run": "uptime-monitor--skill--2",
+   "exit": 0,
+   "seconds": 50,
+   "words": 430,
+   "searches": 3,
+   "tokens": {
+    "input_tokens": 28537,
+    "cached_input_tokens": 3840,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1026,
+    "reasoning_output_tokens": 310
+   }
+  },
+  {
+   "run": "link-shortener--skill--2",
+   "exit": 0,
+   "seconds": 56,
+   "words": 426,
+   "searches": 4,
+   "tokens": {
+    "input_tokens": 30652,
+    "cached_input_tokens": 9216,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1247,
+    "reasoning_output_tokens": 486
+   }
+  },
+  {
+   "run": "password-store--skill--2",
+   "exit": 0,
+   "seconds": 64,
+   "words": 494,
+   "searches": 6,
+   "tokens": {
+    "input_tokens": 255451,
+    "cached_input_tokens": 214958,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1831,
+    "reasoning_output_tokens": 154
+   }
+  },
+  {
+   "run": "booking-page--skill--2",
+   "exit": 0,
+   "seconds": 41,
+   "words": 402,
+   "searches": 3,
+   "tokens": {
+    "input_tokens": 100904,
+    "cached_input_tokens": 80909,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1134,
+    "reasoning_output_tokens": 61
+   }
+  }
+ ]
+}

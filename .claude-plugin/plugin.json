@@ -1,9 +1,10 @@
 {
   "name": "advise-project-approach",
-  "description": "Make AI agents research comparable projects, tradeoffs, costs, and failure conditions before giving build advice.",
-  "version": "0.8.0",
+  "description": "Research a project decision before building: what already exists, what is still maintained, what it costs to run, and when the advice stops being right.",
+  "version": "1.0.0",
   "author": {
-    "name": "Aarav Kashyap"
+    "name": "Aarav Kashyap Singh",
+    "url": "https://aaravkashyapsingh.com"
   },
   "homepage": "https://github.com/AaravKashyap12/advise-project-approach",
   "repository": "https://github.com/AaravKashyap12/advise-project-approach",

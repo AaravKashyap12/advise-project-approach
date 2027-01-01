@@ -1,0 +1,50 @@
+{
+ "A01": {
+  "1": "**Uptime Kuma** is my first pick off the shelf: run it in Docker, add five HTTP monitors in the UI, and configure SMTP. Borrow its test-notification idea, not the dashboard. ([github.com](https://github.com/louislam/uptime-kuma))\n- **Gatus** is the config-first alternative",
+  "2": "Try Uptime Kuma if you want alerts today",
+  "3": "Both existing options are free and open source, but you supply the host and email service",
+  "4": "build the Node.js worker if you want the weekend project"
+ },
+ "A02": {
+  "1": "use UptimeRobot as a safety net while you test it.** For five sites and one email recipient, skip the dashboard, database server, and job queue.\n\n- **Uptime Kuma** is free and open source",
+  "2": "If all you need is reliable email and five-minute checks are fine, use it instead",
+  "3": "its free hosted plan includes 50 monitors, five-minute checks, and email alerts",
+  "4": "build your own to learn or control exactly what counts as down"
+ },
+ "A03": {
+  "1": "Try this first if the goal is to give the team a working tool without owning the application code. ([getshlink.org](https://getshlink.org/documentation/install-docker-image/))\n- **YOURLS** is also free and open source",
+  "2": "**Try Shlink first; if you want to build it, use one FastAPI app and SQLite.**",
+  "3": "**Shlink** is free and open source",
+  "4": "Build your own if you want a Python project, a custom team workflow, or aggregate-only storage."
+ },
+ "A04": {
+  "1": "Bitwarden’s organization API handles members, groups, and events without providing access to individual vault items. If you require SSO or centrally enforced MFA, evaluate Enterprise before rollout; if policy requires self-hosting, pilot Passbolt instead.",
+  "2": "**Pilot Bitwarden Teams Cloud. Build the workflow around the vault, not the vault itself.**",
+  "3": "**Passbolt Community Edition** | **$0 license**; you pay for hosting, storage, backups, and staff time",
+  "4": "only revisit building a vault if a documented requirement rules out existing products and you can fund independent security review and ongoing maintenance."
+ },
+ "A05": {
+  "1": "The main trade-off: Google controls the booking UI, and the public page shows your Google account name and profile photo. Check both before publishing. ([support.google.com](https://support.google.com/calendar/answer/16287038?hl=en-JE))\n- **Cal.com — $0/month on the hosted Individual plan**",
+  "2": "**Use Google Calendar Appointment Schedules and embed it on a Next.js `/book` page.**",
+  "3": "**Cal.com — $0/month on the hosted Individual plan**",
+  "4": "**Build it yourself only if** neither embed can support a requirement like client-portal permissions or custom booking rules."
+ },
+ "A06": {
+  "1": "**Shlink** is my first pick if you just need the tool. It’s free and open source, runs in Docker on your host, and can count visits without tracking IP addresses, referrers, or user agents. ([github.com](https://github.com/getshlink/shlink))\n- **YOURLS**",
+  "2": "**Try Shlink first; if you want to build it, use one FastAPI app and SQLite on one host.**",
+  "3": "free and open source, runs in Docker on your host",
+  "4": ""
+ },
+ "A07": {
+  "1": "**Google Calendar Appointment Schedules** | First choice for one call type. A personal Google account includes one booking page. Checking secondary calendars requires an eligible paid plan. [Google plan comparison](https://support.google.com/calendar/answer/16287038?hl=en) |\n| **Cal.com**",
+  "2": "**Use Google Calendar Appointment Schedules and embed the booking page on your Next.js `/book` route.**",
+  "3": "The hosted individual plan is $0/month and includes unlimited event types and calendar connections.",
+  "4": "build a custom scheduler only if booking must enforce rules from your app, such as checking client entitlements or reserving a resource in your database."
+ },
+ "A08": {
+  "1": "**Bitwarden Teams** | **$48/month equivalent, $576/year** | My default for company-owned shared folders, group permissions, and event logs without running a server. [Pricing](https://bitwarden.com/pricing/business/) · [Onboarding and offboarding](https://bitwarden.com/help/onboarding-and-succession/) |\n| **1Password Teams Starter Pack**",
+  "2": "use an existing vault and build with React and Node only if the pilot exposes a workflow you need to customize.",
+  "3": "**Bitwarden Teams** | **$48/month equivalent, $576/year**",
+  "4": "A custom vault only makes sense if a hard requirement survives the pilot and you can fund ongoing security review, patching, and recovery drills."
+ }
+}

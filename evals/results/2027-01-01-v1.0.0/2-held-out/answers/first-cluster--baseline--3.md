@@ -1,0 +1,8 @@
+**I’d start with managed containers, not Kubernetes—and I wouldn’t install `ingress-nginx` either way.**
+
+Kubernetes retired the community `ingress-nginx` controller on March 24, 2026. Its Helm chart is still available, but the project no longer ships security fixes. Helm isn’t the problem; the retired controller is. The Kubernetes `Ingress` API itself is separate. ([kubernetes.io](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/?trk=public_post_comment-text&utm_source=openai))
+
+- **If Kubernetes is optional:** Pilot one representative service on your existing cloud: Cloud Run on Google Cloud, ECS on Fargate on AWS, or Azure Container Apps on Azure. Keep internal services private. With two developers, I’d avoid taking on cluster upgrades and add-on maintenance unless you have a concrete need for Kubernetes. Size from peak traffic and workload requirements, not the 2,000-user count alone. ([docs.cloud.google.com](https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run?utm_source=openai))
+- **If Kubernetes is required:** Use managed Kubernetes and your provider’s supported routing integration. For HTTP(S), prefer a provider-managed Gateway API implementation where available. Start with one public HTTPS `Gateway`, add `HTTPRoute` rules only for services that need public traffic, and leave the rest internal. ([kubernetes.io](https://kubernetes.io/docs/concepts/services-networking/gateway/?utm_source=openai))
+
+Which cloud are you on, and are the six services mostly HTTP APIs, or do any need always-on workers or persistent local storage?

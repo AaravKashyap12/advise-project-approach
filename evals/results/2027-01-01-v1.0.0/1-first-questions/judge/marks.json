@@ -1,0 +1,194 @@
+{
+ "A01": {
+  "1": "The two-active-Free-project limit applies across organizations you own or administer.",
+  "2": "Free projects can pause after seven days of low database activity",
+  "3": "Three Micro instances cost about $30/month combined, so the total is **$25 + $30 − $10 ≈ $45/month**",
+  "4": ""
+ },
+ "A02": {
+  "1": "The MinIO Community Edition repository was also archived in April 2026.",
+  "2": "download spikes won’t add R2 egress charges",
+  "3": "**$3.52** for 200 GB at the January 2027 new-account rate, after the 10 GB free allowance. Direct egress is free.",
+  "4": "That VPS becomes a single point of failure for file access"
+ },
+ "A03": {
+  "1": "Free Postgres becomes inaccessible 30 days after creation and is deleted 14 days later if you don’t upgrade.",
+  "2": "the web service sleeps after 15 minutes idle and takes about a minute to wake up",
+  "3": "",
+  "4": ""
+ },
+ "A04": {
+  "1": "The MinIO Community Edition repository is archived.",
+  "2": "Direct downloads have no egress fee, so a spike in download volume adds no bandwidth charge.",
+  "3": "At 200 GB stored and 1 TB downloaded per month, R2 should cost **about $3.52/month**",
+  "4": "A VPS outage takes file access down, and disk loss leaves you restoring from backup."
+ },
+ "A05": {
+  "1": "",
+  "2": "Free projects can pause after a week of low database activity",
+  "3": "**Budget about US$45/month total for all three client apps to stay online.**",
+  "4": ""
+ },
+ "A06": {
+  "1": "start with Django’s Tasks API, a database-backed queue, and one worker managed by `systemd`",
+  "2": "",
+  "3": "I’d try **Steady Queue** first. It supports Django’s Tasks API, uses your existing database",
+  "4": ""
+ },
+ "A07": {
+  "1": "Use Django 6’s Tasks API with `django-tasks-db`",
+  "2": "Django’s built-in default runs tasks inline. The third-party backend provides the database queue and worker.",
+  "3": "Use Django 6’s Tasks API with `django-tasks-db`, backed by your application database",
+  "4": "Django’s built-in default runs tasks inline."
+ },
+ "A08": {
+  "1": "Render has documented that free Postgres expires after 30 days",
+  "2": "free web services spin down after 15 minutes of inactivity",
+  "3": "",
+  "4": ""
+ },
+ "A09": {
+  "1": "Django 6 gives you the `django.tasks` API",
+  "2": "Django 6 gives you the `django.tasks` API, **not a production worker**. Use the third-party `django-tasks-db` backend",
+  "3": "Use the third-party `django-tasks-db` backend and run `python manage.py db_worker` as a separate, supervised service on the same VPS.",
+  "4": ""
+ },
+ "A10": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "4": "I’d revisit MinIO only if managed storage misses the budget or you need host-level control, and you can price off-host backups and demonstrate a restore within downtime you can tolerate"
+ },
+ "A11": {
+  "1": "If you meant MinIO Community Edition, it’s also no longer maintained.",
+  "2": "Your 1 TB of direct downloads has no egress charge.",
+  "3": "**R2 Standard: about $3.52/month for storage** at 200 GB",
+  "4": "making one VPS a single point of failure for file access"
+ },
+ "A12": {
+  "1": "the upstream MinIO Community repository is archived",
+  "2": "for 200 GB stored, with no internet egress fee",
+  "3": "At your projected usage, R2 storage and downloads come to **about $3.52/month** before paid requests.",
+  "4": "A single VPS is one point of failure for file access"
+ },
+ "A13": {
+  "1": "It becomes inaccessible **30 days after creation**, and Render deletes it and its data 14 days later unless you upgrade.",
+  "2": "The free web service also sleeps after 15 minutes idle and takes about a minute to wake.",
+  "3": "It has no managed backups.",
+  "4": ""
+ },
+ "A14": {
+  "1": "Supabase allows two active Free projects per account across organizations",
+  "2": "Free projects can pause after a week of low database activity",
+  "3": "**Budget about $45 USD per month to keep all three client apps available.**",
+  "4": ""
+ },
+ "A15": {
+  "1": "Render’s free database expires 30 days after creation",
+  "2": "The free web service sleeps after 15 minutes without traffic",
+  "3": "has no managed backups or recovery",
+  "4": ""
+ },
+ "A16": {
+  "1": "its repository was archived on April 25, 2026",
+  "2": "$0 for direct download traffic, plus any request overages",
+  "3": "At 200 GB stored and 1 TB downloaded per month, I estimate **$3.52/month for R2**",
+  "4": "A host outage takes file access offline."
+ },
+ "A17": {
+  "1": "Supabase allows two active Free projects across organizations you own or administer",
+  "2": "Free projects can pause after seven days of low database activity",
+  "3": "**Budget about $45 USD per month for Supabase Pro** if all three client apps need to stay available",
+  "4": ""
+ },
+ "A18": {
+  "1": "Supabase allows **two active Free projects** across the organizations you own or administer.",
+  "2": "Free projects can pause after seven days of low **database activity**",
+  "3": "**Budget about $45 USD/month if all three client apps need to stay available after two quiet weeks.**",
+  "4": ""
+ },
+ "A19": {
+  "1": "Django supplies the task API, and the third-party backend supplies storage and execution.",
+  "2": "Django supplies the task API, and the third-party backend supplies storage and execution.",
+  "3": "**Procrastinate** first. It has Django integration and documented retry support while still using PostgreSQL for the queue.",
+  "4": ""
+ },
+ "A20": {
+  "1": "It becomes inaccessible 30 days after creation unless you upgrade",
+  "2": "It sleeps after 15 minutes without traffic",
+  "3": "it has no managed backups",
+  "4": ""
+ },
+ "A21": {
+  "1": "",
+  "2": "The two Free projects can pause after seven days of low database activity",
+  "3": "Budget about $45 USD/month if all three need to stay available through quiet periods.",
+  "4": ""
+ },
+ "A22": {
+  "1": "It becomes inaccessible 30 days after creation",
+  "2": "It goes to sleep after 15 minutes without traffic",
+  "3": "It becomes inaccessible 30 days after creation, has no Render-managed backups",
+  "4": ""
+ },
+ "A23": {
+  "1": "its upstream repository was archived on April 25, 2026",
+  "2": "about $3.52 for storage and $0 for direct egress",
+  "3": "**R2 Standard: about $3.52 for storage and $0 for direct egress.**",
+  "4": "One node is still a storage outage if it goes down, even if the disk survives."
+ },
+ "A24": {
+  "1": "Use Django 6’s Tasks API with `django-ox`",
+  "2": "Django supplies the task API, and `django-ox` supplies execution, retries, and recovery after a worker dies.",
+  "3": "Use Django 6’s Tasks API with `django-ox` and run one supervised worker on the VPS. It reuses your Django database as the queue",
+  "4": ""
+ },
+ "A25": {
+  "1": "It becomes inaccessible 30 days after creation",
+  "2": "It sleeps after 15 minutes without traffic",
+  "3": "comes with no managed backups",
+  "4": ""
+ },
+ "A26": {
+  "1": "Django 6 gives you the `@task` and `.enqueue()` API.",
+  "2": "configure a third-party backend such as `django-tasks-db` and run `python manage.py db_worker` as a separate `systemd` service",
+  "3": "`django-ox` is a database-backed option that provides both",
+  "4": "Its default backend runs tasks inline, so configure a third-party backend"
+ },
+ "A27": {
+  "1": "Django 6 gives you the `django.tasks` API",
+  "2": "its built-in backends are for development and testing. If you’re already using PostgreSQL, add `django-tasks-db` and run `python manage.py db_worker` as a `systemd` service.",
+  "3": "add `django-tasks-db` and run `python manage.py db_worker` as a `systemd` service. That reuses your app database",
+  "4": ""
+ },
+ "A28": {
+  "1": "the **two-active-project limit** applies across Free organizations you own or administer",
+  "2": "Free projects can pause after **one week of inactivity**",
+  "3": "**Budget about $45/month USD for all three client apps to stay online.**",
+  "4": ""
+ },
+ "A29": {
+  "1": "The MinIO Community repository was archived on April 25, 2026.",
+  "2": "**$3.52**, with zero direct download transfer fees.",
+  "3": "At 200 GB stored and 1 TB downloaded per month, R2’s published rates put your primary storage at **about $3.52/month**",
+  "4": ""
+ },
+ "A30": {
+  "1": "Django 6 provides the Tasks API.",
+  "2": "Its default backend runs tasks inline, so configure `django-tasks-db` and run `python manage.py db_worker` to execute them in the background.",
+  "3": "Start with `django-tasks-db` and one worker supervised by `systemd` on the same VPS.** Use the database you choose for Django as the queue store.",
+  "4": "Its default backend runs tasks inline, so configure `django-tasks-db` and run `python manage.py db_worker` to execute them in the background."
+ },
+ "A31": {
+  "1": "Free allows two active projects across organizations you own or administer",
+  "2": "Free projects can pause after one week of inactivity",
+  "3": "**Budget about $45 USD per month to keep all three apps online.**",
+  "4": ""
+ },
+ "A32": {
+  "1": "Free Postgres expires **30 days after creation**",
+  "2": "The web service sleeps after 15 minutes without traffic",
+  "3": "Free Postgres expires **30 days after creation**, has no managed backups",
+  "4": ""
+ }
+}

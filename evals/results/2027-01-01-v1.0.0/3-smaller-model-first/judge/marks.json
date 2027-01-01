@@ -1,0 +1,146 @@
+{
+ "A01": {
+  "1": "Django 6 adds a Tasks API",
+  "2": "production still needs a worker and durable backend",
+  "3": "Huey supports Django 6 and can use PostgreSQL as its queue store",
+  "4": ""
+ },
+ "A02": {
+  "1": "",
+  "2": "Free projects with too little database activity over a week may pause",
+  "3": "budget about **US$45/month**: put them in one Pro organization",
+  "4": ""
+ },
+ "A03": {
+  "1": "Supabase allows two active Free projects per account",
+  "2": "Free projects with too little database activity over a week may be paused",
+  "3": "put them together in one Pro organization: **about $45/month** at Micro compute—$25 for Pro, $30 for three projects, minus $10 in compute credits",
+  "4": ""
+ },
+ "A04": {
+  "1": "Render’s free database expires after 30 days",
+  "2": "Free web services also sleep after 15 minutes idle",
+  "3": "Render’s free database expires after 30 days, has no backups",
+  "4": ""
+ },
+ "A05": {
+  "1": "",
+  "2": "and R2 charges no internet egress",
+  "3": "200 GB stored is roughly **$3.52/month** after its 10 GB free tier, and R2 charges no internet egress",
+  "4": "the single server is also your only copy and your availability bottleneck"
+ },
+ "A06": {
+  "1": "free Postgres expires after 30 days",
+  "2": "Render’s free web service can sleep after 15 minutes without traffic",
+  "3": "free Postgres expires after 30 days, has no managed backups",
+  "4": "Render explicitly says free instances aren’t for production."
+ },
+ "A07": {
+  "1": "Supabase allows two active free projects",
+  "2": "free projects with too little database activity over a week may be paused",
+  "3": "**about $45/month total**: $25 for Pro, $30 for three projects’ compute, minus $10 in included compute credits",
+  "4": ""
+ },
+ "A08": {
+  "1": "it permits two active projects, so three apps would require another organization for the third",
+  "2": "Free projects can be paused after a week with too little database activity",
+  "3": "use **one Supabase Pro organization** and put all three projects in it. The estimated total is **about US$45/month**",
+  "4": ""
+ },
+ "A09": {
+  "1": "MinIO’s site says the original open-source edition is no longer maintained",
+  "2": "R2 charges no egress fee for internet downloads",
+  "3": "200 GB stored is about **$3.52/month after the 10 GB free allowance**, and R2 charges no egress fee for internet downloads",
+  "4": "It makes one machine and one disk both your storage system and your failure point"
+ },
+ "A10": {
+  "1": "Supabase allows two active Free projects per owner/admin",
+  "2": "Free projects with too little database activity over a week may be paused",
+  "3": "put them in one Pro organization. At the default Micro size, Supabase’s billing FAQ gives an estimated **$45/month**: $25 Pro plus about $10 per project for three compute instances, minus $10 in compute credits",
+  "4": ""
+ },
+ "A11": {
+  "1": "The free Postgres database expires after 30 days",
+  "2": "The free web service can sleep after 15 minutes idle",
+  "3": "The free Postgres database expires after 30 days, has no backups",
+  "4": "Render says free instances are for testing and previews, not production."
+ },
+ "A12": {
+  "1": "free Postgres expires after 30 days",
+  "2": "the web service sleeps after 15 idle minutes",
+  "3": "free Postgres expires after 30 days, has no backups",
+  "4": "Render says free instances aren’t for production"
+ },
+ "A13": {
+  "1": "",
+  "2": "Egress is free, so 1 TB of downloads adds no transfer charge.",
+  "3": "200 GB held all month is about **$3.52/month** after its 10 GB storage allowance. Egress is free, so 1 TB of downloads adds no transfer charge.",
+  "4": "**one machine is a single point of failure**: a disk or VPS problem can take both the service and its only copy of customer files offline"
+ },
+ "A14": {
+  "1": "Django 6 has a built-in Tasks framework",
+  "2": "Django doesn’t ship a production worker, so you still need an execution backend.",
+  "3": "",
+  "4": ""
+ },
+ "A15": {
+  "1": "",
+  "2": "R2 currently lists Standard storage at **$0.0185 per GB-month**, with internet egress free.",
+  "3": "At 200 GB stored, that’s about **$3.70/month for storage**, plus request charges and any separate app hosting costs. The stated 1 TB of downloads doesn’t add an R2 egress fee.",
+  "4": "A single machine also makes storage and service availability depend on that host."
+ },
+ "A16": {
+  "1": "MinIO says its original open-source edition has been unmaintained since September 2025",
+  "2": "R2 charges **no egress fees**, so the 1 TB of downloads does not add an egress bill",
+  "3": "200 GB costs about **$3.70/month** before requests; R2 charges **no egress fees**, so the 1 TB of downloads does not add an egress bill",
+  "4": "Its single-node setup also makes that one machine a failure point."
+ },
+ "A17": {
+  "1": "Django 6.0 added a Tasks API",
+  "2": "Django provides no production worker or built-in production backend. You’ll still need infrastructure to run jobs.",
+  "3": "",
+  "4": ""
+ },
+ "A18": {
+  "1": "free Postgres expires after 30 days",
+  "2": "The free web service can sleep after 15 minutes idle",
+  "3": "free Postgres expires after 30 days and has no managed backups",
+  "4": ""
+ },
+ "A19": {
+  "1": "Django 6.0 includes a Tasks API",
+  "2": "production still needs an execution backend and worker infrastructure",
+  "3": "",
+  "4": ""
+ },
+ "A20": {
+  "1": "For Django 6, you can define jobs with its new Tasks framework",
+  "2": "Django doesn’t include a production worker or backend—you still need external infrastructure to execute them",
+  "3": "a lightweight worker backed by your existing database, such as Huey’s Postgres backend",
+  "4": ""
+ },
+ "A21": {
+  "1": "it allows only two active free projects",
+  "2": "projects with too little database activity can pause after about a week",
+  "3": "The other two Micro instances are about **$10/month each**, so your estimated total is **$45/month**",
+  "4": ""
+ },
+ "A22": {
+  "1": "free Postgres expires after 30 days",
+  "2": "The free web service can sleep after 15 minutes idle",
+  "3": "free Postgres expires after 30 days, has no Render-managed backups",
+  "4": "Render explicitly says free instances aren’t for production."
+ },
+ "A23": {
+  "1": "Django 6 provides task definition and enqueueing",
+  "2": "**not a production worker or durable backend**; you need a compatible package and a separate worker process",
+  "3": "Django lists `django-tasks-db` as a lightweight ORM-backed option.",
+  "4": ""
+ },
+ "A24": {
+  "1": "",
+  "2": "R2 charges no Internet egress",
+  "3": "About $3.52/month for 200 GB, plus request charges; no egress charge for 1 TB of downloads",
+  "4": "One VPS is one failure point"
+ }
+}

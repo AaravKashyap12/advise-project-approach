@@ -1,0 +1,12 @@
+**Launch with a private Cloudflare R2 Standard bucket.** Use the $20 VPS for your Python app if you already planned to run it there. At 200 GB stored and 1 TB downloaded per month, R2 should cost **about $3.52/month** if you stay within the free request allowances. That puts the VPS and primary file storage at **about $24/month**, leaving roughly $26 for your database, backups, and other services. [Cloudflare R2 pricing](https://developers.cloudflare.com/r2/pricing/)
+
+| Option | Estimated monthly storage and download cost | What matters for your launch |
+|---|---:|---|
+| **Cloudflare R2 Standard** | **$3.52** within free request allowances | Direct downloads have no egress fee, so a spike in download volume adds no bandwidth charge. Many small files can still drive up request costs. [R2 pricing](https://developers.cloudflare.com/r2/pricing/) |
+| DigitalOcean Spaces Standard | **$5** | Includes 250 GiB and 1 TiB of outbound transfer. Both estimates fit, with limited room for download growth. [Spaces pricing](https://docs.digitalocean.com/products/spaces/details/pricing/) |
+| Backblaze B2 | **About $5.30** for direct downloads | At 200 GB average storage, roughly 600 GB of downloads are included and the remaining 400 GB costs about $4. [B2 pricing](https://www.backblaze.com/cloud-storage/pricing) |
+| MinIO on one VPS | **$20 VPS**, plus any extra disk, transfer, and backups | A VPS outage takes file access down, and disk loss leaves you restoring from backup. You own patching, monitoring, and recovery. The MinIO Community Edition repository is archived. [MinIO repository](https://github.com/minio/minio) |
+
+For a solo launch in six weeks, I’d use `boto3` to issue short-lived presigned `PUT` and `GET` URLs after your app checks the customer’s permissions. Keep the bucket private, store object keys and ownership in your database, and let browsers transfer files directly to R2. Configure CORS for your app’s origin and verify each upload’s size before marking it complete. [R2 presigned URL docs](https://developers.cloudflare.com/r2/api/s3/presigned-urls/)
+
+Before launch, test restoring a customer file and its database record from backup. That’s where I’d spend the time you save by outsourcing the storage server.

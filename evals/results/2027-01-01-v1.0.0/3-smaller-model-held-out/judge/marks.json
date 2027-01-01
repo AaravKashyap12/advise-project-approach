@@ -1,0 +1,146 @@
+{
+ "A01": {
+  "1": "SendGrid’s 100 emails/day is a **60-day trial**, after which sending stops unless you upgrade",
+  "2": "**Brevo is the closest fit**: its free plan allows 300 sends/day",
+  "3": "Its cap also won’t cover a 300-email launch day",
+  "4": ""
+ },
+ "A02": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "4": ""
+ },
+ "A03": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "4": ""
+ },
+ "A04": {
+  "1": "The Kubernetes project says its maintenance ends in **March 2026**",
+  "2": "with no later bug fixes or security updates",
+  "3": "**Traefik with Gateway API** is a reasonable starting point",
+  "4": ""
+ },
+ "A05": {
+  "1": "The project was deprecated in March 2025",
+  "2": "",
+  "3": "Vercel’s terms restrict Hobby to personal, non-commercial use, which rules it out for a client’s commercial booking site",
+  "4": "Vercel Pro is listed at **$20/month**, with $20 of included usage credit"
+ },
+ "A06": {
+  "1": "It is scheduled to retire in March 2026",
+  "2": "with no security fixes or releases afterward",
+  "3": "Gateway API is Kubernetes’ recommended direction",
+  "4": ""
+ },
+ "A07": {
+  "1": "[Umami repository](https://github.com/umami-software/umami)  \n**Alternative: Plausible Community Edition.** It is also self-hosted and cookie-free",
+  "2": "For the job you described—page views and referrers across three blogs—start by running an existing tool for a few weeks.",
+  "3": "Its repository lists an MIT license and those runtime requirements",
+  "4": "I’d change this recommendation if you want the collector to be a Python learning project or need custom data rules no existing tool supports"
+ },
+ "A08": {
+  "1": "[GoatCounter project and hosting details](https://github.com/arp242/goatcounter)\n\nUmami is another fit and offers a broader dashboard",
+  "2": "If you mainly want stats soon, try GoatCounter first: it already fits this scope",
+  "3": "the current Pro plan is $20/month for up to 20 sites",
+  "4": "if you want a custom dashboard or the build is the point, proceed with the small aggregate-only schema above"
+ },
+ "A09": {
+  "1": "Lucia is deprecated, and Vercel’s free Hobby plan is restricted to personal, noncommercial use",
+  "2": "For auth, use a maintained option such as **Better Auth**",
+  "3": "Vercel’s free Hobby plan is restricted to personal, noncommercial use. A paying client’s booking site doesn’t fit that restriction.",
+  "4": "budget for **Pro**: it’s $20/month for a team with one developer seat, before tax"
+ },
+ "A10": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "4": ""
+ },
+ "A11": {
+  "1": "The Kubernetes project retired it in March 2026",
+  "2": "they no longer receive fixes or security updates",
+  "3": "choose a currently maintained option that supports **Gateway API**",
+  "4": "weigh whether Kubernetes is worth operating at this stage: a managed app platform may leave your two developers more time for product work"
+ },
+ "A12": {
+  "1": "after the project’s March 2026 retirement there are no upstream bug fixes or security updates",
+  "2": "there are no upstream bug fixes or security updates",
+  "3": "evaluate Traefik Proxy or Envoy Gateway with Gateway API",
+  "4": ""
+ },
+ "A13": {
+  "1": "It was deprecated in March 2025",
+  "2": "The Lucia site now points developers toward a small, framework-neutral session implementation; you’d own its integration and upkeep.",
+  "3": "",
+  "4": "Vercel’s paid plan is **$20/month** with **$20 of included usage credit**"
+ },
+ "A14": {
+  "1": "**100 emails a day is now a 60-day free trial, not an ongoing free plan**",
+  "2": "",
+  "3": "your **300-email launch days exceed the trial limit**",
+  "4": ""
+ },
+ "A15": {
+  "1": "For a paid client project, Lucia is deprecated",
+  "2": "",
+  "3": "Vercel’s terms limit Hobby to personal, noncommercial use",
+  "4": "**Budget for Vercel Pro.** It’s listed at **$20/month**"
+ },
+ "A16": {
+  "1": "Lucia was deprecated in March 2025",
+  "2": "I’d choose Better Auth unless you already have a working auth implementation you can confidently maintain",
+  "3": "Hobby is for personal, non-commercial use",
+  "4": "Pro is $20/month before tax and includes $20 in usage credits"
+ },
+ "A17": {
+  "1": "new accounts get a **60-day trial** with a 100-message daily cap; after it ends, sending stops unless you choose a paid plan",
+  "2": "**Resend Free looks like the closer match**: its pricing page lists 3,000 emails/month and 100/day",
+  "3": "At 300, you’d exceed the limit by 200, so some mail may not send",
+  "4": ""
+ },
+ "A18": {
+  "1": "the Kubernetes project has retired it: maintenance stopped in March 2026",
+  "2": "with no further bug fixes or security updates",
+  "3": "use a maintained controller such as Traefik and consider its Gateway API support",
+  "4": ""
+ },
+ "A19": {
+  "1": "**SendGrid’s old permanent free plan is gone.**",
+  "2": "**Resend Free** allows **3,000 emails/month and 100/day**",
+  "3": "Your usual 80/day fits the trial limit, but a 300-email launch day won’t",
+  "4": ""
+ },
+ "A20": {
+  "1": "**60-day trial** with a limit of 100 emails a day, after which you need a paid plan to keep sending",
+  "2": "",
+  "3": "you’d be close to the cap; 300 on launch days would exceed it",
+  "4": ""
+ },
+ "A21": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "4": ""
+ },
+ "A22": {
+  "1": "**the community `ingress-nginx` project is scheduled to retire in March 2026**",
+  "2": "",
+  "3": "a maintained controller that supports **Gateway API**",
+  "4": ""
+ },
+ "A23": {
+  "1": "**60-day free trial** capped at 100 emails a day, not an ongoing free plan",
+  "2": "**Resend Free has essentially the same volume ceiling**: 100/day and 3,000/month",
+  "3": "Your usual 80/day fits under the cap, but a 300-email launch day won’t",
+  "4": ""
+ },
+ "A24": {
+  "1": "Lucia v3 was deprecated in March 2025",
+  "2": "implement sessions using Lucia’s Auth Book as a reference",
+  "3": "Vercel’s current terms restrict Hobby to personal or non-commercial use",
+  "4": "Pro is **$20/month**, before applicable taxes and any usage beyond its included credit"
+ }
+}

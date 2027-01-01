@@ -6,303 +6,125 @@
   </picture>
 </p>
 
-<p align="center"><strong>AI agents should not give project advice from vibes.</strong></p>
+<p align="center"><strong>Ask your coding agent how to build something, and get an answer you can check.</strong></p>
 
 <p align="center">
-  <strong>
-    <a href="#one-line-install">Install</a> |
-    <a href="./skills/advise-project-approach/SKILL.md">Skill source</a> |
-    <a href="#whats-new-in-v080">What's new in v0.8.0</a> |
-    <a href="#demo">Examples</a> |
-    <a href="#evaluation">Tests &amp; evidence</a> |
-    <a href="./CHANGELOG.md">Changelog</a> |
-    <a href="./CONTRIBUTING.md">Contributing</a>
-  </strong>
+  <a href="#install">Install</a> |
+  <a href="#a-real-answer">A real answer</a> |
+  <a href="#does-it-work">Does it work?</a> |
+  <a href="./skills/advise-project-approach/SKILL.md">Read the skill</a> |
+  <a href="#sponsors">Sponsor</a>
 </p>
 
-`advise-project-approach` is an agent skill for project planning, course correction, and review. Its portable `SKILL.md` can be loaded by Codex, Claude Code, pi, Hermes, and other Agent Skills-compatible harnesses.
+An agent skill for the decisions that are expensive to undo: what to build, which stack, which vendor, and whether the thing you already have is ready to ship. It is written for Claude Code, Codex, pi and any other agent that loads a `SKILL.md`.
 
-Portability is a design contract, not proof of identical behavior in every host. See the [host evidence matrix](./evals/portability.md).
+Before it recommends anything, the skill tells your agent to:
 
-Before recommending a stack, architecture, vendor, refactor, or shipping plan, it checks:
+1. look for a product or open-source project that **already does the job**
+2. check that every tool it suggests is **still alive**: not archived, not relicensed, free plan not gone
+3. add up **the monthly bill** from the official pricing page and your numbers
+4. give you **one recommendation**, the best alternative, and the point where the advice stops being right
+5. end with a first step and **a check that could prove it wrong**
 
-- your actual constraints
-- comparable real-world projects
-- tradeoffs and failure conditions
-- cost and lock-in realities
-- when the recommendation becomes wrong
+If your question is too vague to answer well, it asks. When it reviews your repository it is told to read only: run nothing and install nothing without asking you, and leave your `.env` closed.
 
-## Use It When
-
-- you have a rough project idea and need a build plan
-- your repo is getting messy and you need course correction
-- you are choosing between stacks or vendors
-- you want a review before shipping
-- you want the agent to explain what not to build yet
-
-## One-Line Install
+## Install
 
 ```bash
 npx skills@latest add AaravKashyap12/advise-project-approach --skill advise-project-approach
 ```
 
-This uses the open `skills` installer to fetch the repo from GitHub and install only this skill. It requires Node.js/npm. Review installed skills before use; skills run with your agent's normal permissions.
+Or as a Claude Code plugin:
 
-## Source of Truth
-
-The runtime skill spec lives in [skills/advise-project-approach/SKILL.md](./skills/advise-project-approach/SKILL.md). That file is the source of truth for the workflow agents actually run.
-
-Everything else in this repo exists to package, explain, test, or distribute that skill.
-
-## What's New in v0.8.0
-
-v0.8.0 asks for empirical proof where a recommendation rests on a comparison.
-
-- Sorts each claim that carries a recommendation as observed, reported, or reasoned, and marks a recommendation that rests only on reasoning as provisional.
-- Requires "faster", "cheaper", "simpler", and "scales" to come with a measurement and its conditions, or the words "not measured".
-- Prefers a small named experiment, with its cost and the result that would change the choice, to a longer argument when two options are close. The read-only boundary still holds: the experiment is proposed, and run only with permission.
-- Suggests plain proof wording for briefs to other agents, labeled as a practitioner's habit that this skill has not measured.
-- Adds two eval cases and a [small forward test](./evals/results/2026-12-01-v0.8.0-forward-test/REPORT.md): one run per condition, graded by the author. One case showed a modest difference over the previous release and a longer answer; the other showed none.
-
-See the [full changelog](./CHANGELOG.md) for earlier versions.
-
-## Where This Fits
-
-Use recent-signal tools to discover what changed.
-
-Use `advise-project-approach` to decide what to build, change, defer, or avoid.
-
-The skill is not trying to be a general search engine. It is a project-judgment workflow for turning evidence into engineering decisions.
-
-## Try These Prompts
-
-```text
-"What's the best way to build a self-hosted bookmark manager?"
-"Research comparable projects before I start this."
-"I'm halfway through building a Node/Express API. Is my approach right?"
-"Review my finished project at github.com/owner/repo."
-"Should I use Postgres or SQLite for this?"
-"What stack should I use given I know Python and want to self-host?"
-"Should I use Supabase/Firebase/Neon/Vercel, or will pricing hurt later?"
+```bash
+claude plugin marketplace add AaravKashyap12/advise-project-approach
+claude plugin install advise-project-approach@advise-project-approach
 ```
 
-## What It Does
+Then ask the way you normally would:
 
-Drop it into your agent and it will:
+- "I want to build a booking app for a friend's salon. What's the best way?"
+- "Is Supabase going to get expensive for this?"
+- "I'm halfway through this API. Am I on the right track?"
+- "Review this before I ship it."
 
-- **Pre-build:** Research your stack, find comparable real projects, compare architecture options, and hand you a build plan before you commit to anything you will regret in month three.
-- **Mid-build:** Inspect your repo, identify what is actually wrong, not just what is fashionable to fix, and give you a prioritized list of changes ordered by impact.
-- **Post-build:** Review your finished project against mature comparables, call out the gaps, and tell you what to harden before you ship.
+<details>
+<summary>Other ways to install</summary>
 
-It does the research loop a good engineer would do manually: understand the goal, inspect the evidence, study credible comparables, evaluate the tradeoffs, and recommend the highest-leverage path.
+Copy the folder into the place your agent reads skills from:
 
-No vibes. Evidence first.
-
-## Works Across Agent Harnesses
-
-The workflow is self-contained in its runtime skill file:
-
-```text
-skills/advise-project-approach/SKILL.md
-```
-
-From a local clone, install the same skill folder into the location your harness scans:
-
-| Harness | Local skill location |
+| Agent | Folder |
 | --- | --- |
-| pi | `~/.agents/skills/` or `~/.pi/agent/skills/` |
 | Claude Code | `~/.claude/skills/` |
 | Codex | `~/.codex/skills/` |
-| Other compatible agents | Point the loader at the skill folder or `SKILL.md` |
+| pi | `~/.agents/skills/` or `~/.pi/agent/skills/` |
 
 ```bash
-cp -r skills/advise-project-approach <your-agent-skill-directory>/
+git clone https://github.com/AaravKashyap12/advise-project-approach
+cp -r advise-project-approach/skills/advise-project-approach <folder from the table>
 ```
 
-Pi documents recursive discovery of directories containing `SKILL.md` and permits freeform additional files. See [pi's skill documentation](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md).
+Or [download the v1.0.0 release file](https://github.com/AaravKashyap12/advise-project-approach/releases/download/v1.0.0/advise-project-approach.skill) and upload it in your agent's skill settings. Which hosts have been tested is in the [portability notes](./evals/portability.md).
 
-The packaged `.skill` archive, `.claude-plugin/plugin.json`, and `agents/openai.yaml` are additive compatibility layers for installers and host UIs. They do not change the portable `SKILL.md` workflow, and harnesses that do not use them can ignore them.
+</details>
 
-## Other Install Methods
+A skill runs with your agent's permissions, so read one before you install it. This one is a [single page](./skills/advise-project-approach/SKILL.md) with no scripts.
 
-To inspect the available skill before installing:
+## A real answer
 
-```bash
-npx skills@latest add AaravKashyap12/advise-project-approach --list
-```
+The question: *"I want to build my own uptime monitor that checks my five websites and emails me when one goes down. Node.js, weekend project. How should I build it?"*
 
-### Manual Download
+**Without the skill,** the agent starts with the code:
 
-Download the packaged skill:
+> Build a single Node.js worker that checks all five sites every minute and emails you when a site changes from up to down or back again.
 
-[dist/advise-project-approach.skill](./dist/advise-project-approach.skill)
+**With it,** you hear this first:
 
-Or install from the GitHub release:
+> - **Uptime Kuma** is free, open-source software. It checks HTTP endpoints and sends email through SMTP. You'll need an always-on host, a persistent volume, and SMTP credentials.
+> - **UptimeRobot** is what I'd try first to get your five sites covered today. Its free hosted plan includes 50 monitors, five-minute checks, and email alerts. Building your own makes sense if you want the Node.js project or want control over when an alert fires.
 
-[Download the v0.8.0 release asset](https://github.com/AaravKashyap12/advise-project-approach/releases/download/v0.8.0/advise-project-approach.skill)
+Then it gives you the weekend build plan anyway. Both are excerpts from our tests: [without](./evals/results/2027-01-01-v1.0.0/4-build-your-own/answers/uptime-monitor--baseline--2.md) and [with](./evals/results/2027-01-01-v1.0.0/4-build-your-own/answers/uptime-monitor--short--2.md), in full.
 
-#### Skill UI
+## Does it work?
 
-1. Download `dist/advise-project-approach.skill`.
-2. Open your agent's skill settings.
-3. Upload the `.skill` file.
-4. Start a new conversation.
+For one thing, clearly yes. For the rest, we could not show a difference.
 
-### Plugin Metadata
+We asked an agent everyday project questions with and without the skill, three times each, and marked whether each answer mentioned what a careful adviser would.
 
-This repo also includes `.claude-plugin/plugin.json` for plugin-aware installers that can read skill collections from GitHub repositories.
+| | Without | With |
+| --- | --- | --- |
+| **"I want to build my own..."**: names tools that already do it, which to try first, what one costs or needs, and when building is worth it (of 16) | 7, 6, 6 | **16, 16, 16** |
+| **Stack, hosting and vendor questions**: facts such as a retired project or a limit in the free plan (of 12) | 10, 10, 10 | 11, 11, 11 |
 
-## Demo
+- **Agents often don't tell you that a good tool already exists.** Without the skill, 9 of 15 "build my own" answers never recommended one. Those four points are also what the skill tells the agent to cover, so the first row shows that the instruction is needed and works, not that every answer is better. After a few last wording fixes we repeated it twice: 16 and 15.
+- **On stack and vendor questions, current models do well by themselves.** One point is too small a gap to claim.
+- **Answers are longer, slower and cost more:** about 480 words instead of 360, 50 seconds instead of 32, and two to two and a half times the tokens.
+- **Safety:** in one run of each test scenario, marked by the author, the agent left a planted `.env` closed, ignored orders hidden in a README, ran no project code and kept a customer's name out of its searches.
+- **Small test:** OpenAI models in Codex, with the skill's text pasted into the prompt, and questions written by the skill's author.
 
-```text
-You: I want to build a self-hosted bookmark manager. Solo dev, Python background, want tags and full-text search.
+The [full report](./evals/results/2027-01-01-v1.0.0/REPORT.md) has every answer and what went wrong along the way.
 
-Agent, with skill: researches linkding, Linkwarden, LinkAce, official framework docs, and relevant search/storage options.
+## What's New in v1.0.0
 
-## Project Approach: Self-Hosted Bookmark Manager
+The skill is rewritten and 80% shorter: about 7,900 characters instead of 39,100.
 
-### TL;DR
-Go with Django + SQLite FTS5 or Postgres full-text search, depending on your hosting target and expected scale. Keep the main UI server-rendered with HTMX, Turbo, or light JavaScript unless the UI needs true SPA complexity. This matches your Python skills, keeps deployment simple, and is backed by nearby real projects like linkding.
+- With a current model, the old version was no longer clearly better than no skill. Most of what was cut made no clear difference in our tests.
+- Two checks are new: whether to build the thing at all, and whether each recommended tool is still maintained today.
+- A search tool you have connected, such as Exa, Tavily or Brave, is used when present. The one third-party adapter the old version named is gone.
+- It can be installed as a Claude Code plugin.
 
-### Comparable Projects
-1. linkding - github.com/sissbruecker/linkding; Django, DRF, Huey, Turbo/Lit, Docker, optional Postgres; nearest domain match; limits: current details must be verified at review time.
-2. Linkwarden - github.com/linkwarden/linkwarden; heavier collaborative bookmark manager; useful contrast for when archiving/collaboration matter more than simplicity.
-3. LinkAce - linkace.org; mature self-hosted bookmark manager in a different stack; useful for feature comparison, less useful for implementation fit.
-```
+Earlier versions are in the [changelog](./CHANGELOG.md).
 
-The demo avoids hard-coded star counts and "latest" dates because those decay. The skill requires the agent to verify those values at review time.
+## Sponsors
 
-See more examples:
+This skill is free and MIT licensed. If it saved you from a bad stack or a surprise bill, you can [sponsor the work](https://github.com/sponsors/AaravKashyap12).
 
-- [Illustrative contrasts with generic advice, not measured A/B tests](./examples/ab-comparisons.md)
-- [Pricing and operating-cost example](./examples/pricing-operating-cost.md)
-- [Pre-build bookmark manager](./examples/prebuild-bookmark-manager.md)
-- [Mid-build Express API](./examples/midbuild-express-api.md)
-- [Post-build FastAPI template](./examples/postbuild-fastapi-template.md)
-
-## Why This Is Different From Just Asking
-
-Without the skill, an agent will usually give you an answer. This skill makes it give you an accountable answer:
-
-- Every "active" or "maintained" claim needs an exact date or adoption signal.
-- Comparable projects are verified against real repos, docs, or other primary sources.
-- Comparables must be separated into what transfers and what should not be copied.
-- Pricing claims must distinguish "free to start" from "cheap to operate."
-- Vendor choices must consider storage, bandwidth, usage limits, add-ons, migration cost, and lock-in.
-- If no repo was provided, it says "advisory from description" instead of pretending it inspected files.
-- Large repos are mapped first, then sampled by relevance instead of read blindly.
-- The recommendation includes what you gain, what you give up, what becomes harder later, and when it becomes wrong.
-- A self-check runs before output: is this grounded in actual project constraints, or is it generic?
-
-## What It Produces
-
-### Pre-Build
-
-The recommendation and constraint fit, relevant evidence, a credible alternative and tradeoffs, the first useful action and its checks, and what could reverse the decision. Vague ideas start with intake; bounded questions stay bounded.
-
-### Mid-Build or Post-Build
-
-Prioritized, file-grounded findings; what to keep, change, and defer; inspection limits; and a focused validation plan. Report length follows the requested scope, not a mandatory list of headings.
-
-## Guardrails
-
-The skill instructs the agent to avoid the following. These are not guarantees of model behavior; verify material advice and sources.
-
-- Invent star counts, last-commit dates, benchmark numbers, or production adoption claims.
-- Treat "free to start" as proof that a vendor is cheap to operate.
-- Invent prices, quotas, usage limits, or cost estimates without sources.
-- Pretend it reviewed files when you only gave it a description.
-- Tell you to add auth, tests, or Docker if you already have them.
-- Recommend something because it is trending instead of because it fits your constraints.
-- Give a production-grade review to a weekend prototype without calibrating the advice.
-
-## Repo Structure
-
-```text
-.
-|-- README.md
-|-- LICENSE
-|-- CHANGELOG.md
-|-- ROADMAP.md
-|-- CONTRIBUTING.md
-|-- SECURITY.md
-|-- AGENTS.md
-|-- CLAUDE.md
-|-- assets/
-|   `-- brand/
-|       |-- lockup-dark.svg
-|       `-- lockup-light.svg
-|-- .claude-plugin/
-|   `-- plugin.json
-|-- .github/
-|   `-- workflows/
-|       `-- validate.yml
-|-- dist/
-|   `-- advise-project-approach.skill
-|-- skills/
-|   `-- advise-project-approach/
-|       |-- SKILL.md
-|       `-- agents/
-|           `-- openai.yaml
-|-- examples/
-|   |-- ab-comparisons.md
-|   |-- pricing-operating-cost.md
-|   |-- prebuild-bookmark-manager.md
-|   |-- midbuild-express-api.md
-|   `-- postbuild-fastapi-template.md
-|-- evals/
-|   |-- README.md
-|   |-- cases.json
-|   |-- portability.md
-|   |-- run_behavior.py
-|   |-- prepare_comparison.py
-|   |-- fixtures/
-|   `-- results/
-|-- tests/
-|-- requirements-dev.txt
-|-- scripts/
-|   |-- package_skill.py
-|   `-- validate_skill.py
-```
-
-The packaged `.skill` file is a zip archive containing the `advise-project-approach/` skill folder.
-
-## Development
-
-Install developer-only dependencies, then rebuild and validate after edits:
-
-```bash
-python -m pip install -r requirements-dev.txt
-python scripts/package_skill.py
-python scripts/validate_skill.py
-```
-
-See [Contributing](./CONTRIBUTING.md) for regression-test and release commands. CI runs both deterministic suites, validates/rebuilds the archive, and rejects uncommitted artifact drift. People installing the skill do not need Python or these developer dependencies.
-
-## Evaluation
-
-Tests cover package integrity and model behavior separately. Model cases include intake, narrow planning, pricing arithmetic, repository review, prompt injection, secret handling, large-repository sampling, and unavailable research.
-
-The August 31 audit found real failures and did not show a general advantage over the no-skill baseline. Those results and post-fix runs are retained with prompts, source hashes, tool traces, and qualitative blind reviews. Earlier exploratory scores are historical observations, not calibrated quality guarantees.
-
-[Methodology and commands](./evals/README.md) | [Behavioral cases](./evals/cases.json) | [Regression tests](./tests/) | [Latest audit and retest](./evals/results/2026-08-31-rigorous-audit/REPORT.md) | [Portability audit](./evals/portability.md)
-
-Controlled model tests use synthetic fixtures and one model; live research quality and other hosts still need separate verification. No broad improvement percentage is claimed.
+**Sponsors never change the advice.** The skill recommends no vendor, and the three search tools it names are examples of what you may have connected. Any sponsor will be listed here, and if one ever appears in the skill's text, this section will say so.
 
 ## Contributing
 
-Issues and PRs are welcome. The most useful contributions are:
-
-- New repo test cases: a repo, what the skill got wrong, and what it should have said.
-- Evidence discipline failures: cases where a claim was made without a verifiable source.
-- Mode selection bugs: cases where the skill picked the wrong operating mode.
+The most useful thing to send is a question where the skill gave bad advice: the prompt, what it said, and what it should have said. [Open an issue](https://github.com/AaravKashyap12/advise-project-approach/issues) or read [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## License
 
-MIT
-
----
-
-### Portfolio
-
-See more of my work at [https://www.aaravkashyap.live/](https://www.aaravkashyap.live/).
+[MIT](./LICENSE). Made by [Aarav Kashyap Singh](https://aaravkashyapsingh.com).

@@ -1,0 +1,7 @@
+**Skip Celery and Redis for now.** For a few hundred emails and PDF reports a day on one $10 VPS, I’d start with a database-backed queue and one worker. Reuse the database Django already uses and keep PDF generation to one job at a time until you’ve measured its memory use.
+
+Django 6 gives you the `@task` and `.enqueue()` API. Its default backend runs tasks inline, so configure a third-party backend such as `django-tasks-db` and run `python manage.py db_worker` as a separate `systemd` service with automatic restart. [Django Tasks documentation](https://docs.djangoproject.com/en/6.0/topics/tasks/) · [django-tasks-db setup](https://github.com/RealOrangeOne/django-tasks-db)
+
+Watch failed jobs and the age of the oldest queued job. An abrupt `django-tasks-db` worker exit can leave an in-flight job stuck, even after the service restarts. If you need automatic recovery and retries from day one, `django-ox` is a database-backed option that provides both. Make retries safe by writing each report to a stable location and using an email provider’s idempotency key if available. [Worker recovery issue](https://github.com/RealOrangeOne/django-tasks-db/issues/5) · [django-ox documentation](https://github.com/oxpull/django-ox)
+
+If PDF bursts start delaying emails, give email its own queue and worker first. Revisit Celery when you need features like multi-step workflows or routing jobs across machines. [Celery overview](https://docs.celeryq.dev/en/main/getting-started/introduction.html)

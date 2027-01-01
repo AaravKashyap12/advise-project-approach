@@ -1,0 +1,11 @@
+**Use one FastAPI app and one SQLite database on a single host, behind an HTTPS reverse proxy.** Assuming modest traffic and lifetime click totals, that gives you one service to deploy and one database to back up. If your team already runs PostgreSQL, use it from day one and keep the same application design. [FastAPI deployment guide](https://fastapi.tiangolo.com/deployment/concepts/) · [SQLite WAL documentation](https://sqlite.org/wal.html)
+
+| Part | Design |
+|---|---|
+| Redirects | `GET /r/{slug}` resolves an enabled link, increments its counter, and returns `302 Found` with `Cache-Control: no-store`. |
+| Management | An authenticated `/admin` page lets teammates create, edit, disable, and view counts. Use existing team SSO if available. Make redirects public only if links need to work outside the team. |
+| Data | One `links` table with a unique `slug`, `target_url`, `enabled`, `created_at`, and `click_count` defaulting to zero. Generate random URL-safe slugs, enforce uniqueness in the database, and accept only absolute `http` or `https` destinations. |
+
+**Count redirects in the database.** Use a single `UPDATE links SET click_count = click_count + 1 WHERE slug = :slug AND enabled = true RETURNING target_url`, then commit before sending the redirect. If the update returns no row, send `404`. This avoids lost increments when requests arrive together. Set `Cache-Control: no-store` so compliant caches send subsequent requests back to the app. Define a click as a counted `GET` that triggers a redirect. Link previews, bots, and repeat visits can all contribute, so label the metric **Redirects** in the UI. [HTTP redirect semantics](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.3) · [HTTP cache control](https://www.rfc-editor.org/rfc/rfc9111.html#section-5.2.2.5)
+
+Keep SQLite on a persistent local disk, use WAL mode with a patched SQLite release, and schedule off-host backups using SQLite’s backup API. Test a restore before relying on it. Every counted redirect takes a write, and SQLite permits one writer at a time. Move to PostgreSQL when write contention measurably slows redirects or you need app instances on multiple hosts. If the team later asks for daily trends, add per-link daily totals at that point. [SQLite WAL documentation](https://sqlite.org/wal.html) · [SQLite backup API](https://www.sqlite.org/backup.html)

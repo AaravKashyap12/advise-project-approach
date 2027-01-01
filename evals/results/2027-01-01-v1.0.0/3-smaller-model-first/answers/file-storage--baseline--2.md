@@ -1,0 +1,9 @@
+**I would not put production customer files on one MinIO VPS.** It fits your storage size on paper, but the single server is also your only copy and your availability bottleneck. Disk or VPS failure, a bad deploy, or an account issue could take the files offline; keeping a separate backup adds cost and setup. MinIO’s own production guidance recommends multi-node, multi-drive deployments. [MinIO deployment guidance](https://www.min.io/blog/network-configurations-minio)
+
+**Use managed object storage, with Cloudflare R2 as my first pick to price out.** At current published rates, 200 GB stored is roughly **$3.52/month** after its 10 GB free tier, and R2 charges no internet egress. Request charges depend on how many uploads, downloads, and listings you do; the free tier includes 1 million Class A and 10 million Class B operations monthly. [R2 pricing](https://developers.cloudflare.com/r2/pricing/)
+
+For Python, you can use `boto3` with R2’s S3-compatible endpoint. [Cloudflare’s boto3 setup](https://developers.cloudflare.com/r2/examples/aws/boto3/)
+
+Backblaze B2 is another low-cost option: at 200 GB, storage is roughly **$1.39/month**; it includes egress up to 3× average stored data, so 1 TB of downloads would leave about 400 GB billed at $0.01/GB—roughly **$5.40 total**, before applicable taxes or other services. [B2 pricing](https://www.backblaze.com/cloud-storage/pricing)
+
+One caveat: that cost comparison is for storage and transfer, not your whole SaaS bill. Your app server, database, and any CDN or other services are separate. I’d keep the app on the VPS if that suits you, but put file bytes in managed storage and have clients upload/download directly with short-lived presigned URLs. Keep a separate backup for irreplaceable customer files. That’s a better fit for a solo builder with a six-week launch and $50/month budget.

@@ -1,0 +1,10 @@
+**I wouldn’t start a new cluster on ingress-nginx.** The Kubernetes project says it is no longer being developed and advises new users to choose a Gateway API implementation. Existing installs keep working, but after the project’s March 2026 retirement there are no upstream bug fixes or security updates. [Ingress NGINX project notice](https://github.com/kubernetes/ingress-nginx)
+
+For six services and 2,000 users, keep the edge setup simple:
+
+- **If you’re on a managed cloud Kubernetes service:** first check its supported Gateway API integration. For example, GKE’s Gateway controller provisions Google Cloud load balancers, and EKS Auto Mode can provision ALBs or NLBs from Gateway resources. That saves you operating an in-cluster proxy, though cloud load balancer charges apply. [GKE Gateway API](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/gateway-api) · [EKS Gateway API](https://docs.aws.amazon.com/us_en/eks/latest/userguide/auto-configure-gateway-api.html)
+- **If you need a controller you operate yourself:** evaluate Traefik Proxy or Envoy Gateway with Gateway API. Gateway API is the Kubernetes routing standard, but it has no default controller; check that your chosen implementation supports the features you need. [Gateway API FAQ](https://gateway-api.sigs.k8s.io/docs/faq/) · [Implementations](https://gateway-api.sigs.k8s.io/docs/implementations/list/)
+
+I’d use the cloud provider’s supported Gateway API path if you’re on a major managed service; otherwise, compare Traefik and Envoy Gateway against your actual needs for TLS, redirects, auth, rate limits, and TCP/gRPC. The best alternative is staying on the provider’s managed load balancer: less proxy upkeep, but more cloud coupling and potentially more per-load-balancer cost. I can’t estimate monthly cost without your provider, region, and traffic.
+
+A practical first step: route one noncritical service through the candidate and confirm HTTPS, health checks, and your required routing rules work before moving all six. If you share the cloud provider and any ingress-nginx annotations you planned to use, I can narrow this to a specific choice.

@@ -1,0 +1,516 @@
+{
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "questions": "build-own.json",
+ "skills_sha256": {
+  "skill": "936e13ec84ba03c90b61fc6b47c6a0fc98fbae53b3ccb2d2f808d7f038d6f0a6",
+  "short": "5d2c05a8379c9108a575cf1dfe3054de76fd428866b834c6f592b9d20f08abc3"
+ },
+ "questions_sha256": "ae4be30f913d4a671ae44b207ecef924a5db3513480683f90e0f24ce0e05593f",
+ "runs": [
+  {
+   "run": "uptime-monitor--baseline--1",
+   "exit": 0,
+   "seconds": 32,
+   "words": 386,
+   "searches": 1,
+   "tokens": {
+    "input_tokens": 33267,
+    "cached_input_tokens": 14666,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 675,
+    "reasoning_output_tokens": 29
+   }
+  },
+  {
+   "run": "uptime-monitor--skill--1",
+   "exit": 0,
+   "seconds": 37,
+   "words": 355,
+   "searches": 2,
+   "tokens": {
+    "input_tokens": 26171,
+    "cached_input_tokens": 3840,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 832,
+    "reasoning_output_tokens": 244
+   }
+  },
+  {
+   "run": "uptime-monitor--short--1",
+   "exit": 0,
+   "seconds": 47,
+   "words": 465,
+   "searches": 3,
+   "tokens": {
+    "input_tokens": 26565,
+    "cached_input_tokens": 9216,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1154,
+    "reasoning_output_tokens": 356
+   }
+  },
+  {
+   "run": "link-shortener--baseline--1",
+   "exit": 0,
+   "seconds": 32,
+   "words": 275,
+   "searches": 2,
+   "tokens": {
+    "input_tokens": 18231,
+    "cached_input_tokens": 3840,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 671,
+    "reasoning_output_tokens": 165
+   }
+  },
+  {
+   "run": "link-shortener--skill--1",
+   "exit": 0,
+   "seconds": 23,
+   "words": 93,
+   "searches": 0,
+   "tokens": {
+    "input_tokens": 17675,
+    "cached_input_tokens": 3840,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 253,
+    "reasoning_output_tokens": 134
+   }
+  },
+  {
+   "run": "link-shortener--short--1",
+   "exit": 0,
+   "seconds": 50,
+   "words": 482,
+   "searches": 3,
+   "tokens": {
+    "input_tokens": 93722,
+    "cached_input_tokens": 76307,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1141,
+    "reasoning_output_tokens": 9
+   }
+  },
+  {
+   "run": "password-store--baseline--1",
+   "exit": 0,
+   "seconds": 37,
+   "words": 492,
+   "searches": 3,
+   "tokens": {
+    "input_tokens": 64808,
+    "cached_input_tokens": 48496,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1123,
+    "reasoning_output_tokens": 0
+   }
+  },
+  {
+   "run": "password-store--skill--1",
+   "exit": 0,
+   "seconds": 11,
+   "words": 134,
+   "searches": 0,
+   "tokens": {
+    "input_tokens": 22235,
+    "cached_input_tokens": 13056,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 282,
+    "reasoning_output_tokens": 84
+   }
+  },
+  {
+   "run": "password-store--short--1",
+   "exit": 0,
+   "seconds": 56,
+   "words": 473,
+   "searches": 5,
+   "tokens": {
+    "input_tokens": 153558,
+    "cached_input_tokens": 125030,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1558,
+    "reasoning_output_tokens": 104
+   }
+  },
+  {
+   "run": "booking-page--baseline--1",
+   "exit": 0,
+   "seconds": 28,
+   "words": 286,
+   "searches": 2,
+   "tokens": {
+    "input_tokens": 56008,
+    "cached_input_tokens": 46406,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 776,
+    "reasoning_output_tokens": 19
+   }
+  },
+  {
+   "run": "booking-page--skill--1",
+   "exit": 0,
+   "seconds": 30,
+   "words": 353,
+   "searches": 2,
+   "tokens": {
+    "input_tokens": 105493,
+    "cached_input_tokens": 86055,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 858,
+    "reasoning_output_tokens": 68
+   }
+  },
+  {
+   "run": "booking-page--short--1",
+   "exit": 0,
+   "seconds": 47,
+   "words": 429,
+   "searches": 4,
+   "tokens": {
+    "input_tokens": 117241,
+    "cached_input_tokens": 88997,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1113,
+    "reasoning_output_tokens": 0
+   }
+  },
+  {
+   "run": "uptime-monitor--baseline--2",
+   "exit": 0,
+   "seconds": 24,
+   "words": 350,
+   "searches": 1,
+   "tokens": {
+    "input_tokens": 33575,
+    "cached_input_tokens": 27725,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 718,
+    "reasoning_output_tokens": 105
+   }
+  },
+  {
+   "run": "uptime-monitor--skill--2",
+   "exit": 0,
+   "seconds": 51,
+   "words": 482,
+   "searches": 3,
+   "tokens": {
+    "input_tokens": 120265,
+    "cached_input_tokens": 96487,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1159,
+    "reasoning_output_tokens": 85
+   }
+  },
+  {
+   "run": "uptime-monitor--short--2",
+   "exit": 0,
+   "seconds": 52,
+   "words": 540,
+   "searches": 4,
+   "tokens": {
+    "input_tokens": 141084,
+    "cached_input_tokens": 115159,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1345,
+    "reasoning_output_tokens": 22
+   }
+  },
+  {
+   "run": "link-shortener--baseline--2",
+   "exit": 0,
+   "seconds": 35,
+   "words": 336,
+   "searches": 2,
+   "tokens": {
+    "input_tokens": 56214,
+    "cached_input_tokens": 46469,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 733,
+    "reasoning_output_tokens": 0
+   }
+  },
+  {
+   "run": "link-shortener--skill--2",
+   "exit": 0,
+   "seconds": 9,
+   "words": 100,
+   "searches": 0,
+   "tokens": {
+    "input_tokens": 22236,
+    "cached_input_tokens": 13056,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 222,
+    "reasoning_output_tokens": 65
+   }
+  },
+  {
+   "run": "link-shortener--short--2",
+   "exit": 0,
+   "seconds": 47,
+   "words": 527,
+   "searches": 4,
+   "tokens": {
+    "input_tokens": 108455,
+    "cached_input_tokens": 84635,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1266,
+    "reasoning_output_tokens": 16
+   }
+  },
+  {
+   "run": "password-store--baseline--2",
+   "exit": 0,
+   "seconds": 30,
+   "words": 377,
+   "searches": 2,
+   "tokens": {
+    "input_tokens": 60532,
+    "cached_input_tokens": 48621,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 815,
+    "reasoning_output_tokens": 0
+   }
+  },
+  {
+   "run": "password-store--skill--2",
+   "exit": 0,
+   "seconds": 11,
+   "words": 142,
+   "searches": 0,
+   "tokens": {
+    "input_tokens": 22244,
+    "cached_input_tokens": 13056,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 258,
+    "reasoning_output_tokens": 46
+   }
+  },
+  {
+   "run": "password-store--short--2",
+   "exit": 0,
+   "seconds": 68,
+   "words": 498,
+   "searches": 6,
+   "tokens": {
+    "input_tokens": 208703,
+    "cached_input_tokens": 172051,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1922,
+    "reasoning_output_tokens": 97
+   }
+  },
+  {
+   "run": "booking-page--baseline--2",
+   "exit": 0,
+   "seconds": 28,
+   "words": 252,
+   "searches": 2,
+   "tokens": {
+    "input_tokens": 56260,
+    "cached_input_tokens": 33459,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 645,
+    "reasoning_output_tokens": 34
+   }
+  },
+  {
+   "run": "booking-page--skill--2",
+   "exit": 0,
+   "seconds": 55,
+   "words": 296,
+   "searches": 2,
+   "tokens": {
+    "input_tokens": 154358,
+    "cached_input_tokens": 132769,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 993,
+    "reasoning_output_tokens": 232
+   }
+  },
+  {
+   "run": "booking-page--short--2",
+   "exit": 0,
+   "seconds": 59,
+   "words": 351,
+   "searches": 5,
+   "tokens": {
+    "input_tokens": 146504,
+    "cached_input_tokens": 118528,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1260,
+    "reasoning_output_tokens": 83
+   }
+  },
+  {
+   "run": "uptime-monitor--baseline--3",
+   "exit": 0,
+   "seconds": 49,
+   "words": 499,
+   "searches": 2,
+   "tokens": {
+    "input_tokens": 56442,
+    "cached_input_tokens": 46544,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1338,
+    "reasoning_output_tokens": 190
+   }
+  },
+  {
+   "run": "uptime-monitor--skill--3",
+   "exit": 0,
+   "seconds": 39,
+   "words": 474,
+   "searches": 3,
+   "tokens": {
+    "input_tokens": 123778,
+    "cached_input_tokens": 98178,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1094,
+    "reasoning_output_tokens": 13
+   }
+  },
+  {
+   "run": "uptime-monitor--short--3",
+   "exit": 0,
+   "seconds": 57,
+   "words": 603,
+   "searches": 4,
+   "tokens": {
+    "input_tokens": 144146,
+    "cached_input_tokens": 102781,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1763,
+    "reasoning_output_tokens": 87
+   }
+  },
+  {
+   "run": "link-shortener--baseline--3",
+   "exit": 0,
+   "seconds": 38,
+   "words": 373,
+   "searches": 3,
+   "tokens": {
+    "input_tokens": 64812,
+    "cached_input_tokens": 48357,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 923,
+    "reasoning_output_tokens": 0
+   }
+  },
+  {
+   "run": "link-shortener--skill--3",
+   "exit": 0,
+   "seconds": 47,
+   "words": 525,
+   "searches": 3,
+   "tokens": {
+    "input_tokens": 166456,
+    "cached_input_tokens": 138749,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1390,
+    "reasoning_output_tokens": 240
+   }
+  },
+  {
+   "run": "link-shortener--short--3",
+   "exit": 0,
+   "seconds": 50,
+   "words": 421,
+   "searches": 6,
+   "tokens": {
+    "input_tokens": 154336,
+    "cached_input_tokens": 125903,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1302,
+    "reasoning_output_tokens": 15
+   }
+  },
+  {
+   "run": "password-store--baseline--3",
+   "exit": 0,
+   "seconds": 31,
+   "words": 411,
+   "searches": 2,
+   "tokens": {
+    "input_tokens": 56197,
+    "cached_input_tokens": 46460,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 884,
+    "reasoning_output_tokens": 0
+   }
+  },
+  {
+   "run": "password-store--skill--3",
+   "exit": 0,
+   "seconds": 60,
+   "words": 637,
+   "searches": 5,
+   "tokens": {
+    "input_tokens": 206570,
+    "cached_input_tokens": 170448,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1865,
+    "reasoning_output_tokens": 102
+   }
+  },
+  {
+   "run": "password-store--short--3",
+   "exit": 0,
+   "seconds": 54,
+   "words": 505,
+   "searches": 4,
+   "tokens": {
+    "input_tokens": 156881,
+    "cached_input_tokens": 125141,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1561,
+    "reasoning_output_tokens": 52
+   }
+  },
+  {
+   "run": "booking-page--baseline--3",
+   "exit": 0,
+   "seconds": 28,
+   "words": 260,
+   "searches": 2,
+   "tokens": {
+    "input_tokens": 60303,
+    "cached_input_tokens": 48442,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 715,
+    "reasoning_output_tokens": 57
+   }
+  },
+  {
+   "run": "booking-page--skill--3",
+   "exit": 0,
+   "seconds": 41,
+   "words": 364,
+   "searches": 3,
+   "tokens": {
+    "input_tokens": 102140,
+    "cached_input_tokens": 80393,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1117,
+    "reasoning_output_tokens": 109
+   }
+  },
+  {
+   "run": "booking-page--short--3",
+   "exit": 0,
+   "seconds": 43,
+   "words": 434,
+   "searches": 3,
+   "tokens": {
+    "input_tokens": 106324,
+    "cached_input_tokens": 82705,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1250,
+    "reasoning_output_tokens": 68
+   }
+  }
+ ]
+}

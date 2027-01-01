@@ -1,0 +1,12 @@
+{
+  "name": "advise-project-approach",
+  "description": "Research a project decision before building: what already exists, what is still maintained, what it costs to run, and when the advice stops being right.",
+  "owner": { "name": "Aarav Kashyap Singh" },
+  "plugins": [
+    {
+      "name": "advise-project-approach",
+      "source": "./",
+      "description": "Research a project decision before building: what already exists, what is still maintained, what it costs to run, and when the advice stops being right."
+    }
+  ]
+}

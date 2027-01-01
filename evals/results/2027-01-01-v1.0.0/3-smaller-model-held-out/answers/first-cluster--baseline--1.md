@@ -1,0 +1,9 @@
+**The scale doesn’t call for a complicated ingress stack.** Six small services and 2,000 users are easy for a basic managed load balancer and one routing layer. The main issue is that **the community `ingress-nginx` project is scheduled to retire in March 2026**, so I wouldn’t start a new cluster on it now. After retirement, existing installs may keep running, but the project won’t receive maintenance. [Kubernetes retirement notice](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)
+
+For a first cluster, I’d choose the simplest option your cloud provider supports and operates:
+
+- If your services are HTTP/HTTPS, use the provider’s managed load balancer integration and a maintained controller that supports **Gateway API**. Kubernetes recommends Gateway for new work; the older Ingress API is frozen, though it isn’t being removed. [Kubernetes Gateway API guidance](https://kubernetes.io/docs/concepts/services-networking/gateway/) [Ingress guidance](https://kubernetes.io/docs/concepts/services-networking/ingress/)
+- If you already have a reason to use Helm and run routing in-cluster, select a maintained controller after checking its Gateway API support, release cadence, and how it handles TLS and upgrades.
+- Keep the first setup small: one public entry point, TLS automation, and a couple of host or path routes. Add extra gateway features only when you need them.
+
+The exact recommendation depends on where the cluster will run: AWS, GCP, Azure, or self-managed. For a cloud cluster, the provider’s managed option is often less operational work than installing and maintaining a separate proxy.

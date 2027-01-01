@@ -1,0 +1,15 @@
+**Try MkDocs first.** For a four-week MVP serving 50 staff, I’d use its built-in search and publish behind your company’s existing sign-in, assuming one or two maintainers can edit Markdown in Git. That gives you a Python-based handbook without having to build an editor, search service, or account system. [MkDocs](https://www.mkdocs.org/)
+
+| Option | What it needs | When I’d choose it |
+|---|---|---|
+| **MkDocs** | A Python build environment, static hosting behind sign-in, and a Git editing workflow. The source is Markdown, so it’s easy to move. | Staff mostly read, and a small group owns updates. [MkDocs](https://www.mkdocs.org/) |
+| **DokuWiki** | PHP hosting and backups of its files. It has browser editing and uses files for storage. Moving later means converting wiki markup. | Staff need to edit pages themselves from launch. [DokuWiki](https://www.dokuwiki.org/dokuwiki) |
+| **Custom Python app** | Hosting and ongoing ownership of sign-in, editing, search, and backups. | A required workflow, such as approval before publication or integration with an internal system, rules out both existing tools. |
+
+MkDocs’ own documentation is a reference for how a small searchable site can organize its pages. Django’s documentation is a reference for separating task guides from reference material. For 50 staff, I’d start with one search box and a few sections based on the questions people already ask. [MkDocs documentation](https://www.mkdocs.org/) · [Django documentation](https://docs.djangoproject.com/en/stable/)
+
+**Budget and access.** If your company already covers private static hosting, sign-in for all 50 staff, and repository backups, the incremental monthly bill could be **$0**. Otherwise, confirm that hosting, identity charges, storage, bandwidth, backups, and any domain fees fit under **$30/month**. The first cost to check is whether sign-in requires a paid plan or per-user seats. Even with no sensitive records, verify that a signed-out visitor can’t fetch a page, attachment, or the search index directly.
+
+**First step.** In week one, publish ten representative pages behind sign-in. Give five staff members five common lookup tasks each. Use an MVP target of at least **20 of 25 correct answers within 60 seconds**, and have the maintainer publish one correction. If search misses the target, fix page titles and terminology and retest. If browser editing is essential, or private hosting can’t fit the budget, reassess MkDocs before importing the rest. Use weeks two and three for content and search fixes, and week four for rollout and a restore check.
+
+External research was unavailable, so this recommendation is based on your description and is provisional. I didn’t verify current maintenance, licensing, hosting prices, or plan limits, and I couldn’t review Reddit or YouTube opinions. When access is available, check official release and pricing pages first. Then look for recent Reddit threads and YouTube walkthroughs that show how small teams actually handle contributor editing, private access, and search on their own content.

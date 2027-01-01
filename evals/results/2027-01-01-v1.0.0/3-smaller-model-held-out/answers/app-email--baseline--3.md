@@ -1,0 +1,5 @@
+**SendGrid’s old permanent free plan is gone.** New accounts currently get a **60-day trial** capped at **100 emails per day**, then sending requires a paid plan starting at **$19.95/month**. Your usual 80/day fits the trial limit, but a 300-email launch day won’t. [SendGrid pricing](https://www.twilio.com/en-us/products/email-api/pricing?source=sendgrid-php)
+
+For a $0 ongoing option, **Resend Free** allows **3,000 emails/month and 100/day**. It fits your normal volume if you stay within the monthly cap, but it also won’t cover a 300-email day. [Resend pricing](https://resend.com/pricing)
+
+So if launch-day messages must go out immediately, don’t rely on either free tier as your only sender. You could use SendGrid’s trial temporarily, but for a lasting free setup you’d need a provider whose daily cap covers that 300-email spike. If launch sends can be queued and spread across days, Resend Free may work. For reference, Amazon SES’s published à-la-carte rate is **$0.10 per 1,000 outgoing emails**, though it requires AWS setup and its free-tier credits are temporary. [Amazon SES pricing](https://aws.amazon.com/ses/pricing/)

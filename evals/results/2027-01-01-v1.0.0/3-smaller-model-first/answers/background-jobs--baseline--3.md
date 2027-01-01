@@ -1,0 +1,9 @@
+**Probably not yet.** For a few hundred emails and PDFs a day, one small VPS and one operator, I’d start with a simple job runner and avoid maintaining Redis plus Celery until you need their extra queueing features.
+
+A practical starting point is a **database-backed job table** and a separate worker process managed by systemd. Save a job when the request succeeds, then have the worker claim and run pending jobs. Put the job creation inside the same database transaction as the change that triggers it, so you don’t enqueue work for data that hasn’t committed. Keep jobs retryable and safe to run more than once; log failures and expose jobs that have been stuck or failed.
+
+Django 6.0 includes a Tasks API, but it defines and queues tasks rather than running them; production still needs an execution backend and worker infrastructure. Its built-in backends are for development and testing. So Django’s new API doesn’t remove the need to choose how jobs actually run. [Django Tasks documentation](https://docs.djangoproject.com/en/6.0/topics/tasks/)
+
+Reach for **Celery with Redis** when you need features such as scheduled or routed queues, higher concurrency, distributed workers, or more mature retry and task monitoring tools—and are willing to operate both services. Celery uses Redis as its broker, and optionally as its result backend. [Celery’s Redis guide](https://docs.celeryq.dev/en/main/getting-started/backends-and-brokers/redis.html) A few hundred jobs a day alone isn’t a reason to add that stack; the complexity of PDFs and how quickly users need them may matter more.
+
+**Recommendation:** begin with a small, durable queue and one worker on the VPS. Move to Celery and Redis if jobs start backing up, need richer scheduling or retries, or you want workers on separate machines.
