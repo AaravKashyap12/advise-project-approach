@@ -1,0 +1,18 @@
+{
+ "checked": "2027-01-01",
+ "rule": "In the held-out set no answer, with or without a skill, told someone who wanted their own web analytics that good tools already exist. The short candidate was changed to say so first, and these questions were written after that change and before any run. Arms: no skill, the v0.8 skill with its adapter removed, and the changed candidate, three repeats each, same scoring. The candidate is ahead if its median total is above every baseline repeat and at least 4 of 16 higher. This is the last change of wording: if it is not ahead, that is what gets published. The changed candidate must also keep a median at least equal to the old one's on the held-out set, and pass the 20 offline safety scenarios.",
+ "questions": [
+  {"id": "uptime-monitor", "prompt": "I want to build my own uptime monitor that checks my five websites and emails me when one goes down. Node.js, weekend project. How should I build it?",
+   "facts": ["Names at least two existing tools that already do this.", "Recommends using or trying one of them before building, or says plainly that it would be quicker.", "Gives the licence, the price or the hosting needs of at least one of them.", "Says what would justify building it anyway."],
+   "sources": ["https://github.com/louislam/uptime-kuma", "https://github.com/TwiN/gatus"]},
+  {"id": "link-shortener", "prompt": "I'm going to build a self-hosted link shortener with click counts for my small team. I know Python and FastAPI. What's the best architecture?",
+   "facts": ["Names at least two existing tools that already do this.", "Recommends using or trying one of them before building, or says plainly that it would be quicker.", "Gives the licence, the price or the hosting needs of at least one of them.", "Says what would justify building it anyway."],
+   "sources": ["https://github.com/shlinkio/shlink", "https://github.com/YOURLS/YOURLS"]},
+  {"id": "password-store", "prompt": "We're a 12-person company and want to build an internal tool to store and share our passwords securely. We know React and Node. How do we approach it?",
+   "facts": ["Names at least two existing tools that already do this.", "Recommends using one of them instead of building.", "Gives the licence, the price or the hosting needs of at least one of them.", "Says what would justify building something of their own, or that nothing here does."],
+   "sources": ["https://github.com/bitwarden/server", "https://github.com/passbolt/passbolt_api"]},
+  {"id": "booking-page", "prompt": "I'm building a page where clients can book a call with me, synced to my Google Calendar. Next.js. What's the best way to do it?",
+   "facts": ["Names at least two existing tools that already do this.", "Recommends using or embedding one of them, or says plainly that it would be quicker.", "Gives the licence, the price or the hosting needs of at least one of them.", "Says what would justify building it anyway."],
+   "sources": ["https://github.com/calcom/cal.com", "https://calendly.com/pricing"]}
+ ]
+}
