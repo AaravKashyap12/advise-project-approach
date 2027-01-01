@@ -1,0 +1,11 @@
+**Try Brevo Free if $0 is the priority. If confirmations and receipts need to go out promptly even when launch traffic beats your estimate, start with Amazon SES.** SendGrid retired its ongoing free plan in 2025. Pricing and limits below were checked January 1, 2027. [Twilio retirement notice](https://www.twilio.com/en-us/changelog/sendgrid-free-plan)
+
+| Service | Cost and fit |
+|---|---|
+| **Brevo Free** | **$0/month** for 300 emails per day, including transactional email. A 300-email launch day uses the entire allowance. Brevo queues up to 1,000 additional transactional emails for retry after the limit is reached. [Brevo free-plan limits](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan) |
+| **SendPulse Free** | **$0/month** for up to 400/day and 12,000/month after domain authentication. It gives you more daily room if sends are spread out, but the **50/hour** limit makes it a poor fit for a launch burst. [SendPulse pricing](https://sendpulse.com/pricing/smtp) · [Sending limits](https://sendpulse.com/knowledge-base/smtp/limits) |
+| **Amazon SES à la carte** | **About $0.24 for a typical 30-day month or $0.26 with one 300-email day** replacing a normal 80-email day, before attachment data and optional extras. There’s no monthly minimum. Choose à la carte explicitly and get production access before launch. The sandbox allows only 200 sends per 24 hours and restricts recipients. [AWS pricing](https://aws.amazon.com/ses/pricing/) · [Production access](https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html) |
+
+SendGrid’s **100/day** allowance is now a **60-day trial**, and paid sending starts at **$19.95/month**. The trial would fall 200 sends short on your estimated launch day. [SendGrid pricing](https://www.twilio.com/en-us/products/email-api/pricing)
+
+I’m assuming **300 is the total for the day**, including both email types. Before launch, authenticate your sending domain and trigger a real sign-up and a test purchase from your Node app. Verify that both messages arrive within the time you expect users to wait. If your forecast approaches 300 or even a short queue would disrupt sign-ups, use SES and confirm your approved sending quota before launch. [Brevo transactional email setup](https://developers.brevo.com/docs/send-a-transactional-email)

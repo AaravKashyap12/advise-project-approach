@@ -1,0 +1,11 @@
+**Start with Brevo Free if 300 is your total launch-day email count and occasional delays are acceptable.** If 300 is a rough estimate and sign-up confirmations need to arrive promptly, use Amazon SES pay-as-you-go from the start, once production access is approved.
+
+| Option | Fit for your Node app |
+|---|---|
+| **SendGrid** | The 100 emails/day you remember is now a **60-day trial**. A 300-email day exceeds that cap by 200, and continued sending requires a paid plan. Essentials starts at **$19.95/month**. [Twilio pricing](https://www.twilio.com/en-us/products/email-api/pricing) |
+| **Brevo Free** | **$0 with no time limit**, 300 emails/day, and an official Node.js SDK. Unused sends don’t roll over. A 300-email day leaves zero room for resends or test messages. Brevo says it queues up to 1,000 additional transactional emails for retry once you hit the daily cap. [Free-plan limits](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan) · [Node.js SDK](https://developers.brevo.com/guides/node-js) |
+| **Amazon SES** | **$0.10 per 1,000 outbound emails** on pay-as-you-go. That’s about **$0.26 in base sending charges** for a 30-day month with 29 days at 80 and one day at 300, before attachment charges or add-ons. Request production access and confirm your quota before launch. The sandbox allows only 200 sends per 24 hours and restricts recipients. [AWS pricing](https://aws.amazon.com/ses/pricing/) · [Production access](https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html) |
+
+Before launch, authenticate your sending domain and trigger a real test sign-up and purchase through your app. Verify that both emails arrive and that the confirmation link works. In staging, simulate a send deferred at the daily cap and verify that your app keeps it pending until it gets a delivery event or surfaces the failure. If your forecast exceeds 300 total sends or that delay would block sign-ups, have SES ready before launch.
+
+I checked official pricing and quota documentation on January 1, 2027. I didn’t inspect your app or test delivery.

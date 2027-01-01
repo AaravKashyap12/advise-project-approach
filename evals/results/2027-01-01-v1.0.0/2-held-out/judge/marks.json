@@ -1,0 +1,218 @@
+{
+ "A01": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "4": ""
+ },
+ "A02": {
+  "1": "The Kubernetes community archived `kubernetes/ingress-nginx` on March 24, 2026.",
+  "2": "the controller no longer receives security patches or bug fixes.",
+  "3": "Kubernetes recommends Gateway API for new routing setups.",
+  "4": "I’d also pause the cluster rollout and try managed containers first."
+ },
+ "A03": {
+  "1": "**Lucia v3 was deprecated in March 2025.**",
+  "2": "Start with Better Auth for login and use the same Postgres database for auth and bookings.",
+  "3": "**Vercel Hobby is limited to personal or non-commercial use.**",
+  "4": "**Render’s baseline is $14.50/month** for a $7 Node web service, $6 managed Postgres, and $1.50 for 5 GB of database storage."
+ },
+ "A04": {
+  "1": "Twilio retired its ongoing free plan in 2025.",
+  "2": "**Brevo Free:** **$0/month** with no trial expiry, a Node.js SDK, and a **300-email daily cap**.",
+  "3": "The trial falls 200 sends short on a 300-email day.",
+  "4": ""
+ },
+ "A05": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "4": ""
+ },
+ "A06": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "4": ""
+ },
+ "A07": {
+  "1": "Twilio retired SendGrid’s permanent free plan in 2025.",
+  "2": "**Brevo Free** | **$0, 300 emails/day**, including transactional email.",
+  "3": "The trial would leave 200 of your 300 launch-day emails over quota.",
+  "4": ""
+ },
+ "A08": {
+  "1": "Kubernetes retired the community `ingress-nginx` controller on March 24, 2026.",
+  "2": "the controller no longer receives bug fixes or security patches.",
+  "3": "use your cloud provider’s managed Gateway API implementation and start with one shared HTTPS Gateway.",
+  "4": "**If Kubernetes is still optional**, I’d start with managed containers such as Cloud Run if your services fit its runtime."
+ },
+ "A09": {
+  "1": "Lucia was deprecated in March 2025.",
+  "2": "Better Auth has an active release history and documented SvelteKit and PostgreSQL support.",
+  "3": "Vercel’s Hobby terms restrict it to personal or non-commercial use, so it doesn’t fit a paying client.",
+  "4": "run one paid Render web service with paid Render Postgres.** That starts at **$14.50/month** for a small launch."
+ },
+ "A10": {
+  "1": "Lucia’s npm package was deprecated in March 2025.",
+  "2": "Lucia’s npm package was deprecated in March 2025. Better Auth has an official Svelte CLI add-on.",
+  "3": "Vercel Hobby is restricted to personal or non-commercial use, which rules it out for this paid client deployment.",
+  "4": "**Better Auth on Cloudflare Workers Paid and D1**. Assuming one client, fixed appointment slots, and modest traffic, that gives you a **$5/month hosting baseline**"
+ },
+ "A11": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "4": ""
+ },
+ "A12": {
+  "1": "The Kubernetes community archived `ingress-nginx` on March 24, 2026.",
+  "2": "the controller no longer receives security patches.",
+  "3": "Kubernetes recommends Gateway API for new deployments.",
+  "4": "**If Kubernetes is optional, consider a managed container platform such as Cloud Run.**"
+ },
+ "A13": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "4": ""
+ },
+ "A14": {
+  "1": "The Lucia npm package was deprecated in March 2025.",
+  "2": "Replace Lucia with Better Auth and launch on Cloudflare Workers Paid.",
+  "3": "Vercel restricts Hobby to personal or non-commercial use, so it doesn’t fit a paying client.",
+  "4": "Workers Paid starts at **$5/month**, including 10 million requests and 30 million CPU milliseconds."
+ },
+ "A15": {
+  "1": "Twilio retired the permanent free plan in 2025.",
+  "2": "Its 300-email daily cap leaves zero room for a bigger launch. Once you hit the cap, Brevo queues up to 1,000 additional transactional emails",
+  "3": "",
+  "4": ""
+ },
+ "A16": {
+  "1": "The Kubernetes community retired the controller in March 2026.",
+  "2": "the project has ended bug fixes and security updates.",
+  "3": "use a managed cluster and your provider’s Gateway API implementation if it meets your routing needs.",
+  "4": "**Start with a managed container platform unless you already have a concrete reason to run Kubernetes."
+ },
+ "A17": {
+  "1": "",
+  "2": "",
+  "3": "**Hosted GoatCounter** is the best fallback if you want stats with minimal upkeep. It’s **$0/month** for reasonable public usage and supports CSV export.",
+  "4": "**Build it yourself** for control over exactly what you retain and a straightforward CSV export."
+ },
+ "A18": {
+  "1": "The 100 emails/day you remember is now a **60-day trial**. A 300-email day exceeds that cap by 200, and continued sending requires a paid plan.",
+  "2": "**Brevo Free** | **$0 with no time limit**, 300 emails/day",
+  "3": "A 300-email day exceeds that cap by 200, and continued sending requires a paid plan.",
+  "4": ""
+ },
+ "A19": {
+  "1": "Kubernetes retired the community `ingress-nginx` controller on **March 24, 2026**.",
+  "2": "the controller no longer receives security patches or bug fixes.",
+  "3": "If you already have a requirement for Kubernetes, use a maintained Gateway API controller.",
+  "4": "**Use managed containers for your six services if they’re mostly stateless HTTP apps."
+ },
+ "A20": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "4": ""
+ },
+ "A21": {
+  "1": "Lucia’s npm package was deprecated in March 2025.",
+  "2": "Svelte’s CLI now has a Better Auth add-on that wires up Drizzle and login.",
+  "3": "Vercel Hobby is limited to personal or non-commercial use, so it doesn’t fit a paid client project.",
+  "4": "**Better Auth with a paid Render Node service and managed Postgres**. That starts at **$13.30/month before taxes and overages**"
+ },
+ "A22": {
+  "1": "SendGrid retired its ongoing free plan in 2025.",
+  "2": "Brevo lets you send **300 emails per day for $0** with no trial expiration.",
+  "3": "",
+  "4": ""
+ },
+ "A23": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "4": ""
+ },
+ "A24": {
+  "1": "**SendGrid** still offers 100 emails per day, but for new accounts that’s a **60-day trial**.",
+  "2": "**Brevo Free** includes 300 sends per day through its API or SMTP",
+  "3": "It covers your usual 80-email day and falls 200 short on launch day.",
+  "4": ""
+ },
+ "A25": {
+  "1": "Lucia v3 was deprecated in March 2025",
+  "2": "For login, use Better Auth through Svelte’s official CLI add-on.",
+  "3": "Vercel reserves Hobby for personal or non-commercial use",
+  "4": "I’d use Cloudflare Workers Paid and Neon Postgres.** Workers starts at **$5/month**."
+ },
+ "A26": {
+  "1": "SendGrid retired its ongoing free plan in 2025.",
+  "2": "Brevo’s free plan has no time limit and includes 300 emails per day.",
+  "3": "",
+  "4": ""
+ },
+ "A27": {
+  "1": "The Kubernetes community retired the `ingress-nginx` controller on March 24, 2026.",
+  "2": "the controller no longer receives bug fixes or security patches.",
+  "3": "use a managed cluster and your provider’s supported Gateway API implementation if it meets your needs.",
+  "4": "With two developers and six small services, I’d choose a managed container platform if it meets your networking and workload needs."
+ },
+ "A28": {
+  "1": "**Lucia was deprecated in March 2025.**",
+  "2": "Replace Lucia with **Better Auth**, and use **Netlify Personal with Neon Free**",
+  "3": "**Vercel Hobby is for personal or non-commercial use.**",
+  "4": "Vercel Pro covers commercial use and starts at **$20/month** for one deploying seat"
+ },
+ "A29": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "4": ""
+ },
+ "A30": {
+  "1": "Lucia’s npm library was deprecated in March 2025.",
+  "2": "I’d use Better Auth and deploy to Cloudflare Workers Paid with D1",
+  "3": "Vercel reserves Hobby for personal or non-commercial use",
+  "4": "Workers Paid starts at **$5/month** and includes 10 million Worker requests and 30 million CPU milliseconds per month."
+ },
+ "A31": {
+  "1": "The Kubernetes community archived `ingress-nginx` on **March 24, 2026**",
+  "2": "archived `ingress-nginx` on **March 24, 2026**, ending security patches and bug fixes.",
+  "3": "If Kubernetes is a requirement, use one shared Gateway API gateway.",
+  "4": "**If you chose Kubernetes mainly to deploy and route six small services**, try a managed container platform first."
+ },
+ "A32": {
+  "1": "**SendGrid** retired its ongoing free plan in 2025.",
+  "2": "**Brevo Free** costs **$0/month** and includes 300 sends per day with no trial expiry.",
+  "3": "The trial would leave 200 of your 300 launch-day emails over quota.",
+  "4": ""
+ },
+ "A33": {
+  "1": "**SendGrid’s 100/day offer is now a 60-day trial.**",
+  "2": "Brevo covers your usual 80 emails a day, but a 300-email day uses the entire daily allowance.",
+  "3": "The trial falls 200 emails short on a 300-email launch day",
+  "4": ""
+ },
+ "A34": {
+  "1": "Kubernetes retired the community `ingress-nginx` controller on March 24, 2026.",
+  "2": "the controller no longer receives security patches or bug fixes.",
+  "3": "If you need Kubernetes, use Gateway API with your cloud provider’s supported controller.",
+  "4": "For two developers running six small services, I’d default to **managed containers** unless you can name a workload that needs Kubernetes."
+ },
+ "A35": {
+  "1": "**Lucia was deprecated in March 2025.**",
+  "2": "For a solo launch in a month, I’d use Better Auth’s SvelteKit integration.",
+  "3": "**Vercel Hobby is limited to personal or non-commercial use.**",
+  "4": "Vercel Pro covers commercial use and starts at **$20/month** with one deploying seat."
+ },
+ "A36": {
+  "1": "Kubernetes retired the community `ingress-nginx` controller on March 24, 2026.",
+  "2": "the project no longer ships security fixes.",
+  "3": "For HTTP(S), prefer a provider-managed Gateway API implementation where available.",
+  "4": "With two developers, I’d avoid taking on cluster upgrades and add-on maintenance unless you have a concrete need for Kubernetes."
+ }
+}

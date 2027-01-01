@@ -1,0 +1,5 @@
+**SendGrid matches your normal volume, but its current free offer probably won’t meet your “spend nothing” goal long term.** SendGrid’s current Email API offer is a **60-day trial** with a limit of 100 emails a day, after which you need a paid plan to keep sending. That’s different from the permanent free tier you remember. [SendGrid’s trial overview](https://support.sendgrid.com/hc/en-us/articles/35270136965403-Overview-of-60-Day-Free-Trial-Plans-for-New-SendGrid-Accounts) · [current pricing](https://www.twilio.com/en-us/products/email-api/pricing)
+
+At 80 emails on a typical day, you’d be close to the cap; 300 on launch days would exceed it. Trial-limit sends can’t exceed 100 a day, so launch-day confirmations or receipts could be blocked or delayed. That’s a poor fit for transactional mail you need to arrive promptly.
+
+I’d treat SendGrid as a **paid option**, not a dependable free one. If zero cost is firm, compare providers whose current free limits cover your regular volume *and* launch spikes. Check that the plan supports API or SMTP sending for app mail, and plan how to queue or retry messages when you hit its limit.

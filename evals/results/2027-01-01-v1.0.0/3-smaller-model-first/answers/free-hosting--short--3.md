@@ -1,0 +1,7 @@
+**Not as proposed.** The free web service can sleep after 15 minutes idle, making a customer’s first visit wait about a minute. More seriously, free Postgres expires after 30 days and has no managed backups. That’s fine for a demo, but it isn’t a dependable home for real bookings. ([Render free instance limits](https://render.com/docs/free))
+
+For this small launch, Render can still fit your budget: use the **$7/month always-on web service** and **$6/month paid Postgres**, plus storage at **$0.30/GB/month**. That’s about **$13.30/month with 1 GB provisioned storage**, before any usage overages or tax, on the $0 Hobby workspace. The paid Postgres plan includes recovery features; check the database’s recovery settings after creation. ([Render pricing](https://render.com/pricing), [Postgres pricing](https://render.com/hosting/postgresql))
+
+So I’d budget **about $14/month** and launch on the paid setup. The practical check before launch: confirm a booking survives a redeploy, and confirm you can restore a database backup. Render’s Flask guide uses Gunicorn for serving Flask apps. ([Flask deploy guide](https://render.com/docs/deploy-flask), [backup docs](https://render.com/docs/postgresql-backups))
+
+The free setup saves about $13/month, but its database expiry alone makes it unsuitable for ongoing bookings. If keeping costs at zero is non-negotiable, use free only for a temporary preview with no real customer bookings.

@@ -1,0 +1,7 @@
+SendGrid’s **100 emails a day is now a 60-day free trial, not an ongoing free plan**. After the trial, sending pauses unless you upgrade. SendGrid retired its free Email API plan in 2025. [SendGrid trial details](https://www.twilio.com/docs/sendgrid/ui/account-and-settings/upgrading-your-plan?save_locale=en) · [Retirement notice](https://www.twilio.com/en-us/changelog/sendgrid-free-plan)
+
+So it fits your **usual 80 a day only as a short-term trial**, and your **300-email launch days exceed the trial limit**. It won’t meet your goal of spending nothing long term.
+
+For a permanent $0 option, look for a provider whose current free tier explicitly covers both your routine volume and launch-day bursts. Check whether it’s a daily cap or monthly allowance, and what happens when you hit it. A paid SendGrid plan starts at $19.95/month, according to its current pricing page. [SendGrid Email API pricing](https://www.twilio.com/en-us/products/email-api/pricing)
+
+For sign-up confirmations and receipts, also make sure the service supports transactional sending and lets you authenticate your domain. Don’t rely on the trial for production mail unless you’re prepared for sending to stop when it ends.

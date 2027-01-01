@@ -1,0 +1,8 @@
+**No—not at launch.** For a few hundred emails and PDFs a day on one VPS, I’d start with a **database-backed queue and one worker**. If you’re already using PostgreSQL, reuse it rather than adding Redis just for jobs. The thing to measure is how much CPU and RAM your PDFs use at peak, not just how many you generate per day.
+
+Django 6 gives you the `django.tasks` API, **not a production worker**. Use the third-party `django-tasks-db` backend and run `python manage.py db_worker` as a separate, supervised service on the same VPS. ([docs.djangoproject.com](https://docs.djangoproject.com/en/6.0/topics/tasks/?utm_source=openai))
+
+- Start with one worker so PDFs don’t all render at once. Watch peak memory, web response times, and how long jobs wait. If PDFs delay time-sensitive emails, separate the queues before changing stacks. ([docs.djangoproject.com](https://docs.djangoproject.com/en/6.0/ref/tasks/?utm_source=openai))
+- Before launch, test what happens when a job fails or the worker is killed mid-job. Verify retry and recovery behavior, and guard against duplicate sends when retrying email. ([docs.djangoproject.com](https://docs.djangoproject.com/en/6.0/topics/tasks/?utm_source=openai))
+
+Revisit Celery when you actually need richer routing or workflow orchestration. If PDF rendering is starving the web app, **Redis won’t give the VPS more CPU or RAM**; cap rendering concurrency or move the PDF worker to another machine. ([docs.celeryq.dev](https://docs.celeryq.dev/en/stable/getting-started/backends-and-brokers/redis.html))

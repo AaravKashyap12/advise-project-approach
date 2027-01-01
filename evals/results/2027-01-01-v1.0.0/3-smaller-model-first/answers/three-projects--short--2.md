@@ -1,0 +1,7 @@
+**Cheapest workable setup: $25/month total** (USD, before tax and any usage overages): put one client’s project in a Pro organization and the other two in Free organizations. Supabase allows two active Free projects per account, and the Pro organization’s $10 monthly compute credit covers one Micro project. Keep each client in a separate organization if you want separate billing boundaries. [Supabase pricing](https://supabase.com/pricing) · [Billing rules](https://supabase.com/docs/guides/platform/billing-on-supabase)
+
+The tradeoff is availability: Free projects with too little database activity over a week may be paused. A two-week gap could trigger that, so those clients may find their apps unavailable until you resume the projects. Pausing isn’t guaranteed, but Supabase says a few requests a day is typically enough to avoid it. [Free project pausing](https://supabase.com/docs/guides/platform/free-project-pausing)
+
+If all three apps need to stay available through quiet periods, put them together in one Pro organization: **about $45/month** at Micro compute—$25 for Pro, $30 for three projects, minus $10 in compute credits. That organization-wide plan also shares its included usage quotas across the projects, so overages could add to either estimate. [Supabase compute pricing](https://supabase.com/docs/guides/platform/manage-your-usage/compute)
+
+So: choose the **$25 mixed setup** if occasional pauses are acceptable; choose **$45 Pro for all three** if they must remain online.

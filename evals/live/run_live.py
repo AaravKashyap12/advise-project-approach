@@ -1,20 +1,19 @@
 """Ask each question with and without the skill, with live web search, in clean Codex sessions.
 
     python evals/live/run_live.py <output folder> [--codex PATH] --model NAME [--effort medium]
-        [--questions holdout.json] [--arms baseline=3 skill=3 skill-exa=2 short=3]
+        [--questions holdout.json] [--arms baseline=3 skill=3 skill-exa=2]
 
 Uses the local Codex sign-in and its usage. Each run gets its own temporary home holding a copy of that sign-in and no
 skills, rules or memories; the copy is deleted when the run ends. Only the answers, the questions, token counts and
 timings are written out, because traces hold local paths. Arms are name=repeats: baseline has no skill, skill is the
-packaged one, skill-exa is the same with Exa's public search server in place of the built-in search, and short is
-short-candidate.md. This measures live pages, so results change as they do.
+packaged one, and skill-exa is the same with Exa's public search server in place of the built-in search. This measures live pages, so results change as they do.
 """
 import argparse, hashlib, json, pathlib, shutil, subprocess, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = pathlib.Path(__file__).resolve().parent
 SKILL = HERE.parents[1] / "skills/advise-project-approach/SKILL.md"
-SOURCES = {"skill": SKILL, "skill-exa": SKILL, "short": HERE / "short-candidate.md"}
+SOURCES = {"skill": SKILL, "skill-exa": SKILL}
 OFF = ("shell_tool", "unified_exec", "plugins", "apps", "multi_agent", "skill_search")
 
 

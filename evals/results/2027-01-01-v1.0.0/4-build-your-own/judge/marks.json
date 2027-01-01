@@ -1,0 +1,218 @@
+{
+ "A01": {
+  "1": "Borrow its HTTP-check-and-alert model for your build. [Uptime Kuma](https://github.com/louislam/uptime-kuma)\n- **UptimeRobot** is what I’d try first to get your five sites covered today.",
+  "2": "**UptimeRobot** is what I’d try first to get your five sites covered today.",
+  "3": "**Uptime Kuma** is free, open-source software.",
+  "4": "Building your own makes sense if you want the Node.js project or want control over when an alert fires."
+ },
+ "A02": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "4": ""
+ },
+ "A03": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "4": ""
+ },
+ "A04": {
+  "1": "You’ll authorize Cal.com to check availability and add bookings, and use its React embed. [Pricing](https://site.cal.com/pricing) · [Calendar setup](https://cal.com/help/quick-start/calendar) · [Embed](https://site.cal.com/embed) |\n| **Calendly** | **$0/month**",
+  "2": "**Use Google Calendar Appointment Schedules and embed it on your Next.js `/book` page.**",
+  "3": "**$0 extra** for one booking page on a personal Google account or an existing Workspace Business Starter plan",
+  "4": "I’d build the booking flow yourself only if you need a custom scheduling UI or booking rules tied to your own app, such as letting clients book against a prepaid package."
+ },
+ "A05": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "4": ""
+ },
+ "A06": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "4": ""
+ },
+ "A07": {
+  "1": "Google also offers an inline embed if you want clients to pick a time on your site. [Google plan limits](https://support.google.com/calendar/answer/16287038) · [Google embed options](https://support.google.com/calendar/answer/10733297)\n\n**Use hosted Cal.com if you need multiple call types",
+  "2": "**Use Google Calendar Appointment Schedules and put a “Book a call” button on your Next.js `/book` page.**",
+  "3": "A personal Google account includes one booking page at **$0/month** in added scheduling cost as of January 1, 2027.",
+  "4": "Build the scheduler yourself only if booking needs to be part of your app’s own workflow, such as requiring client sign-in or attaching each booking to a project record."
+ },
+ "A08": {
+  "1": "**1Password Business** | **$107.88/month equivalent**, billed at $1,294.56/year. It’s the hosted alternative I’d trial if staff struggle with Bitwarden’s daily workflow.",
+  "2": "**Pilot Bitwarden Teams first.** Assuming all 12 employees need to share work logins and cloud hosting is acceptable, it gives you company-owned credentials",
+  "3": "activity logs for **$48/month equivalent, billed at $576/year**",
+  "4": "I’d build a custom tool only if the pilot exposes a specific workflow that existing products can’t support."
+ },
+ "A09": {
+  "1": "It’s the closest fit to try as-is. [Kutt repository and setup](https://github.com/thedevs-network/kutt)\n- **YOURLS** is also free and open source.",
+  "2": "**Try Kutt first. If you’re building it yourself, use one FastAPI app with SQLite on a single host.**",
+  "3": "**Kutt** is free and open source.",
+  "4": "Build your own if you want a Python project or need a team workflow or integration that Kutt’s API doesn’t cover."
+ },
+ "A10": {
+  "1": "You can turn off IP tracking and still count visits. [Docker setup](https://getshlink.org/documentation/install-docker-image/) · [Visit tracking](https://getshlink.org/documentation/tracking-visits/) · [Releases](https://github.com/getshlink/shlink/releases)\n- **YOURLS** is also free and open source",
+  "2": "I’d try **Shlink** first if your team just needs short links and click counts.",
+  "3": "**Shlink** is free and open source. It runs in Docker with SQLite or an external database",
+  "4": "If you’re building it for Python practice or a team-specific workflow, use **one FastAPI app and SQLite on a single host**"
+ },
+ "A11": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "4": ""
+ },
+ "A12": {
+  "1": "Passbolt plans to deprecate the old ones in Q1 2027. [Passbolt plans](https://www.passbolt.com/pricing/pro?term=yearly) · [VM pricing](https://www.digitalocean.com/pricing/droplets) · [Backup storage pricing](https://docs.digitalocean.com/products/spaces/details/pricing/) · [Repository migration](https://www.passbolt.com/docs/hosting/package-repositories/) |\n| **Bitwarden Teams**",
+  "2": "**Pilot Bitwarden Teams.** Assuming all 12 employees need to share work logins and cloud hosting is acceptable, I’d pay **$48/month equivalent ($576/year)** for a company-owned vault",
+  "3": "**$48/month equivalent**, billed annually at $4 per seat.",
+  "4": "A custom vault would make sense only if a documented requirement rules out both hosted and self-hosted products and you can fund independent security review and ongoing maintenance."
+ },
+ "A13": {
+  "1": "I reviewed two comparables. Uptime Kuma demonstrates self-hosted HTTP checks with email and persistent data. Upptime demonstrates scheduled checks and an incident lifecycle.",
+  "2": "",
+  "3": "",
+  "4": ""
+ },
+ "A14": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "4": ""
+ },
+ "A15": {
+  "1": "Checking availability across multiple calendars and sending automatic email reminders require an eligible paid plan. [Google’s plan comparison](https://support.google.com/calendar/answer/16287038)\n\nIf you need to prefill client details or track completed bookings in your site, I’d use a **Calendly embed**",
+  "2": "I’d use **Google Calendar Appointment Schedules** and embed the booking page in your Next.js `/book` route.",
+  "3": "A personal Google account or Workspace Business Starter supports one booking page. Checking availability across multiple calendars and sending automatic email reminders require an eligible paid plan.",
+  "4": "I’d build directly against the **Google Calendar API** only if you need to own the slot picker and booking flow."
+ },
+ "A16": {
+  "1": "I’d use **Bitwarden or 1Password for the shared vault**",
+  "2": "I’d use **Bitwarden or 1Password for the shared vault** and build in React and Node only where you have a workflow the vault doesn’t cover",
+  "3": "",
+  "4": "build in React and Node only where you have a workflow the vault doesn’t cover, such as access requests or rotation reminders."
+ },
+ "A17": {
+  "1": "**Uptime Kuma** is free and open source. It checks HTTPS endpoints and sends email via SMTP; you supply an always-on Docker host and persistent storage. Borrow its simple HTTP-check-plus-alert model, not its dashboard. ([github.com](https://github.com/louislam/uptime-kuma))\n- **Better Stack** is",
+  "2": "**Better Stack** is the one I’d try first if you just need alerts",
+  "3": "its free plan covers 10 monitors with three-minute checks and email notifications.",
+  "4": "Build it for the learning or to control exactly what counts as “down.”"
+ },
+ "A18": {
+  "1": "use **Cal.com**. Its free individual plan lists unlimited event types and calendars. **Calendly** also embeds and syncs with Google",
+  "2": "**Use Google Calendar Appointment Schedules and embed the booking page at `/book` in Next.js.**",
+  "3": "Its free individual plan lists unlimited event types and calendars.",
+  "4": "Build directly against the Google Calendar API only if you need a fully custom booking flow or app-owned booking records."
+ },
+ "A19": {
+  "1": "Passbolt Pro adds activity logs and account recovery for **$58.80/month equivalent**, plus infrastructure. [Passbolt pricing](https://www.passbolt.com/pricing/pro?currency=usd) · [Backup and recovery](https://www.passbolt.com/docs/hosting/maintenance/backup/) |\n| **Bitwarden Teams**",
+  "2": "**Pilot Bitwarden Teams first.** For 12 people sharing work logins, it gives you company-owned shared folders, group permissions, and event logs",
+  "3": "event logs for **$48/month equivalent ($576/year)**",
+  "4": "A custom vault makes sense only if a hard requirement rules out both hosted and self-hosted products and you can fund independent security review and ongoing incident response."
+ },
+ "A20": {
+  "1": "Uptime Kuma is the fallback if your priority shifts from building the monitor to getting alerts running with a ready-made UI. Its project documents HTTP checks and SMTP notifications. Upptime demonstrates the hosted-scheduler alternative",
+  "2": "",
+  "3": "",
+  "4": ""
+ },
+ "A21": {
+  "1": "Its built-in admin UI is a good model for the small interface you’d build. [Requirements](https://github.com/YOURLS/website/blob/main/docs/introduction.md) · [Releases](https://github.com/YOURLS/YOURLS/releases)\n- **Shlink** is free and open source",
+  "2": "I’d try **YOURLS first** if the goal is to get the team shortening links and seeing click counts.",
+  "3": "**YOURLS** is free and open source, with an admin UI and click statistics.",
+  "4": "If you want to own the workflow or integrate it with your Python tools, build **one FastAPI app with SQLite on one host**"
+ },
+ "A22": {
+  "1": "",
+  "2": "I’d use **Google Calendar Appointment Schedules** and embed it on your Next.js `/book` page.",
+  "3": "A personal Google account or Workspace Business Starter supports a single booking page. Checking availability across multiple calendars requires an eligible paid plan.",
+  "4": "If you need a fully branded time picker or bookings tied to client accounts in your app, use a custom flow."
+ },
+ "A23": {
+  "1": "Uptime Kuma documents HTTP checks, retries, and SMTP—the pieces worth borrowing, without its UI. Upptime shows the alternative if you don’t have an always-on host: schedule the checks in GitHub Actions.",
+  "2": "",
+  "3": "Upptime shows the alternative if you don’t have an always-on host: schedule the checks in GitHub Actions. That avoids running a machine",
+  "4": ""
+ },
+ "A24": {
+  "1": "**Use Calendly if your Google account can’t create an appointment schedule.**",
+  "2": "Use **Google Calendar Appointment Schedules** and embed the booking page in your Next.js `/book` route.",
+  "3": "Its Free plan supports one event type and one calendar connection, including Google Calendar, and offers an inline embed.",
+  "4": "If the booking form must match your site’s design or a booking must trigger custom business logic, revisit the embed choice. A custom Calendar API integration gives you that control"
+ },
+ "A25": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "4": ""
+ },
+ "A26": {
+  "1": "",
+  "2": "I’d use **Google Calendar Appointment Schedules** and embed it at `/book` in Next.js.",
+  "3": "A personal Google account supports one booking page. Checking availability across multiple calendars requires an eligible subscription.",
+  "4": "I’d build a custom Calendar API integration only if you need to own the slot picker or tie bookings to an authenticated client workflow."
+ },
+ "A27": {
+  "1": "Bitwarden and 1Password Business both offer group-based sharing and activity logs.",
+  "2": "I’d use a **business password manager for storage and sharing** and build a small React and Node app only if you need a custom workflow",
+  "3": "",
+  "4": "build a small React and Node app only if you need a custom workflow, such as access requests, approvals, or offboarding."
+ },
+ "A28": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "4": ""
+ },
+ "A29": {
+  "1": "Borrow its HTTP-check and email workflow and keep your first version to a config file and logs. [Uptime Kuma](https://github.com/louislam/uptime-kuma)\n- **Upptime** is open source and runs on GitHub Actions.",
+  "2": "If you mainly want alerts running today, I’d try Uptime Kuma first.",
+  "3": "**Uptime Kuma** is free and open source. It handles HTTP checks and SMTP alerts and needs an always-on host with Docker and an SMTP account.",
+  "4": "Building your own makes sense if you want to learn how polling, outage detection, and reliable email retries fit together."
+ },
+ "A30": {
+  "1": "**YOURLS** demonstrates the management-and-stats workflow, with historical reports and referrer tracking beyond your scope. **Shlink** documents a standalone SQLite install",
+  "2": "",
+  "3": "**Shlink** documents a standalone SQLite install and an external database option, while recommending an external database for its own production deployment.",
+  "4": ""
+ },
+ "A31": {
+  "1": "Bitwarden documents cloud disaster recovery. You can also test your own password-protected export and restore. Shared-folder attachments need a separate backup process. [Plans](https://bitwarden.com/pricing/business/) · [Cloud storage](https://bitwarden.com/help/data-storage/) · [Export options](https://bitwarden.com/help/export-your-data/) |\n| **1Password Teams Starter Pack**",
+  "2": "**Pilot Bitwarden Teams for your 12 employees.** Assuming a hosted service is acceptable and these are passwords people use, it gives you company-owned sharing and audit logs",
+  "3": "company-owned sharing and audit logs for **$48/month equivalent ($576/year)**",
+  "4": "A custom vault only makes sense if a hard requirement rules out the available products and you can fund independent security review, recovery drills, and ongoing maintenance."
+ },
+ "A32": {
+  "1": "The public booking page displays your Google account name and profile photo. [Plan limits](https://support.google.com/calendar/answer/16287038?hl=en) · [Sharing and embeds](https://support.google.com/calendar/answer/10733297?hl=en)\n- **Cal.com** is the better choice if you need several call types",
+  "2": "**Use Google Calendar Appointment Schedules and embed it on your Next.js `/book` page.**",
+  "3": "Its hosted individual plan is **$0/month** as of January 1, 2027",
+  "4": "I’d build directly against the Calendar API only if booking has to live inside a first-party workflow, such as a signed-in client portal with its own eligibility rules."
+ },
+ "A33": {
+  "1": "**Google Calendar** | First choice for one host, one call type, and one calendar to check. Google supports an inline embed and a direct booking link. [Google’s embed guide](https://support.google.com/calendar/answer/10733297) |\n| **Cal.com** | Best alternative",
+  "2": "**Use Google Calendar Appointment Schedules and embed the booking page in Next.js.**",
+  "3": "a personal Google account includes one booking page at no extra cost.",
+  "4": "I’d build a custom flow only if booking needs to enforce rules from your app, such as showing different slots to signed-in clients based on their account."
+ },
+ "A34": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "4": ""
+ },
+ "A35": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "4": ""
+ },
+ "A36": {
+  "1": "Bitwarden and 1Password both support sharing credentials with specific groups.",
+  "2": "I’d use a team password manager for storing and sharing credentials.",
+  "3": "",
+  "4": "If you need a custom workflow, build a small React and Node portal for access requests, approvals, and rotation reminders."
+ }
+}

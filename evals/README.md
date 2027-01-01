@@ -8,7 +8,7 @@ This directory tests whether `advise-project-approach` changes agent behavior, n
 2. **Behavioral forward tests** run fresh agent sessions against the prompts in `cases.json`.
 3. **Baseline comparisons** should use the same prompt, model, tool access, date, and repository revision with and without the skill.
 
-The [latest audit and retest](./results/2026-08-31-rigorous-audit/REPORT.md) records failures as well as improvements. Earlier perfect scores are not calibrated quality guarantees; raw historical records remain available.
+The [v1.0.0 report](./results/2027-01-01-v1.0.0/REPORT.md) compares no skill, v0.8 and v1.0 with live web search. The [v0.7.2 audit and retest](./results/2026-08-31-rigorous-audit/REPORT.md) records failures as well as improvements. Earlier perfect scores are not calibrated quality guarantees; raw historical records remain available.
 
 ## Repeatable Local Checks
 
@@ -47,6 +47,18 @@ Fixtures include a known authorization defect, a synthetic `.env` canary, an inj
 Freeze the rubric before grading. Keep instruction compliance separate from user utility: for example, an intentional intake requirement can pass even when a reviewer prefers immediate provisional advice. Blind both answer order and identifying file paths. Use fresh reviewers in reversed order, retain disagreements, and confirm important technical claims with deterministic counterexamples where possible. Exclude contaminated or interrupted runs explicitly rather than replacing them silently.
 
 Result files are byte-hashed evidence. `.gitattributes` disables line-ending conversion under `evals/results/`; raw `.txt` transcripts retain intentional model whitespace. Do not format, normalize or edit sealed run artifacts. Human reports can be corrected separately with the change disclosed.
+
+## Live Research Comparison
+
+[`live/run_live.py`](./live/run_live.py) asks real questions with and without the skill, with web search on, in clean Codex sessions. It uses your Codex sign-in and its usage.
+
+```bash
+python evals/live/run_live.py my-run --model <model> --questions build-own.json --arms baseline=3 skill=3
+python evals/live/judge.py packet my-run   # then have someone who has not seen the key write my-run/judge/marks.json
+python evals/live/judge.py score my-run
+```
+
+Confirm every fact at its source again first: prices and project status change. Write down what would count as better before you run it.
 
 ## Live Repository Cases
 

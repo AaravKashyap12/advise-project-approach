@@ -1,0 +1,3 @@
+1. Who should be able to **open** short links, and who should be able to **create links and see click counts**? For example, will teammates share links with people outside the team?
+2. Where will you self-host it: one machine with persistent storage, or an existing platform where you expect to run multiple app instances?
+3. What should count as a click: every redirect request (including bots and link previews), or an estimate of human clicks? Is it okay for counts to lag or occasionally miss a click if that keeps redirects working?

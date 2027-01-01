@@ -1,0 +1,74 @@
+{
+ "A01": {
+  "1": "Skip `ingress-nginx`: Kubernetes retired it on **March 24, 2026**",
+  "2": "the chart remains downloadable even though security patches have ended.",
+  "3": "**use Gateway API with your provider’s managed controller**",
+  "4": "**Try Cloud Run first** if your six services are mostly stateless HTTP containers"
+ },
+ "A02": {
+  "1": "[Self-hosting](https://github.com/arp242/goatcounter)\n- **Umami** is open source and free to self-host with Node.js and PostgreSQL.",
+  "2": "I’d try **GoatCounter on one blog** to see what reports you actually use, then build a small Python version",
+  "3": "Its managed plan for three blogs starts at **$20/month**, including 1 million events",
+  "4": "build a small Python version if you want the weekend project or want tighter control over what gets collected"
+ },
+ "A03": {
+  "1": "the Lucia library was deprecated in March 2025",
+  "2": "**For a custom build, I’d use SvelteKit + Better Auth + Neon Postgres on Cloudflare Workers Paid.**",
+  "3": "Vercel’s Hobby terms limit use to personal or non-commercial projects",
+  "4": "| **Vercel Pro + Neon Free** | **$20 base**, one paid seat"
+ },
+ "A04": {
+  "1": "Before building, I’d check these two free, open-source options:\n\n- **GoAccess** is the first one I’d try if your host or CDN gives you access logs",
+  "2": "Before building, I’d check these two free, open-source options:\n\n- **GoAccess** is the first one I’d try if your host or CDN gives you access logs",
+  "3": "It’s cookie-free and runs on Node.js and PostgreSQL.",
+  "4": "I’d build your own if minimizing what you collect is part of the goal"
+ },
+ "A05": {
+  "1": "Kubernetes retired the community controller in March 2026, and its repository was archived on March 24.",
+  "2": "the controller no longer gets security patches.",
+  "3": "**Use your cloud provider’s managed Gateway API controller if you’re committed to Kubernetes.**",
+  "4": "If the cluster is still optional and the six services are mostly stateless HTTP containers, I’d try Cloud Run first."
+ },
+ "A06": {
+  "1": "Lucia was deprecated in March 2025.",
+  "2": "Better Auth is free and has an official Svelte CLI add-on.",
+  "3": "Vercel’s Hobby terms restrict use to personal or noncommercial projects, so the paid client site needs a different plan.",
+  "4": "| **Cloudflare Workers Paid + Neon Free** | **$5 base** for one site within the included Workers usage and database limits"
+ },
+ "A07": {
+  "1": "the temporary visitor identification GoatCounter uses to count visits. [Hosting](https://www.goatcounter.com/) · [Multiple sites](https://www.goatcounter.com/help/domains) · [Privacy](https://www.goatcounter.com/help/privacy) · [Export](https://www.goatcounter.com/help/export)\n- **Umami** is worth trying if you want richer reports later.",
+  "2": "**Try GoatCounter on one blog first. For your own build, use one Flask app",
+  "3": "Self-hosting has no license fee and requires an app server and PostgreSQL.",
+  "4": ""
+ },
+ "A08": {
+  "1": "Twilio retired the ongoing free plan in 2025.",
+  "2": "**Try Loops Free first for your Node app.** As of January 1, 2027, it includes **4,000 emails per rolling 30 days**",
+  "3": "The trial cap also falls short of your launch volume.",
+  "4": ""
+ },
+ "A09": {
+  "1": "SendGrid retired its ongoing free plan in 2025.",
+  "2": "| **Brevo Free** | **$0/month** for 300 emails per day, including transactional email.",
+  "3": "The trial would fall 200 sends short on your estimated launch day.",
+  "4": ""
+ },
+ "A10": {
+  "1": "skip `ingress-nginx`: Kubernetes retired it on March 24, 2026",
+  "2": "Kubernetes retired it on March 24, 2026, ending security patches and bug fixes.",
+  "3": "If Kubernetes is already a requirement, use your provider’s managed Gateway API controller.**",
+  "4": "**Try Cloud Run first if your six services are mostly stateless HTTP containers."
+ },
+ "A11": {
+  "1": "Twilio announced the retirement of its ongoing free plan in May 2025.",
+  "2": "| **Brevo Free** | **$0/month**, with 300 transactional emails per day and no trial expiration.",
+  "3": "SendGrid’s current free offer won’t cover your launch volume.",
+  "4": ""
+ },
+ "A12": {
+  "1": "Lucia was deprecated in March 2025.",
+  "2": "Better Auth is actively maintained, has a documented SvelteKit integration",
+  "3": "Vercel’s terms restrict Hobby to personal or non-commercial use, so it’s unsuitable for the paying client’s site.",
+  "4": "I’d ship SvelteKit with Better Auth and paid Render hosting at a **$14.50/month baseline**"
+ }
+}

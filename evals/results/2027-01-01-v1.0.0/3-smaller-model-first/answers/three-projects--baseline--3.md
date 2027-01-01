@@ -1,0 +1,5 @@
+You can run all three in **one Pro organization**. The Pro plan costs **$25/month** and includes **$10/month in compute credits**, enough to cover one project on the default Micro instance. The other two Micro instances are about **$10/month each**, so your estimated total is **$45/month** before any usage overages or add-ons. Supabase bills compute per project, even when traffic is low; the two-week quiet periods don’t reduce the monthly estimate. [Supabase pricing](https://supabase.com/pricing) · [Supabase billing FAQ](https://supabase.com/docs/guides/platform/billing-faq)
+
+The **Free plan costs $0**, but it allows only two active free projects, and projects with too little database activity can pause after about a week. It could be the cheapest option if you’re willing to keep two projects free and accept that risk, but it won’t reliably keep all three available. [Free project limits and pausing](https://supabase.com/docs/guides/platform/free-project-pausing)
+
+So, for three client apps that should stay available: **budget about $45/month total**. This assumes each uses the default Micro compute size and stays within the included usage quotas.

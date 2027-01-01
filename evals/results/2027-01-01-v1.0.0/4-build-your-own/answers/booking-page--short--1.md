@@ -1,0 +1,17 @@
+**Use Google Calendar Appointment Schedules and embed the booking page in Next.js.** Assuming you’re the only host and need one call type, a personal Google account includes one booking page at no extra cost. Google handles availability and adds bookings directly to your calendar. Your Next.js page can stay static, with no database or OAuth integration to maintain. [Google’s plan comparison](https://support.google.com/calendar/answer/16287038) · [Google’s embed guide](https://support.google.com/calendar/answer/10733297)
+
+| Option | When I’d use it |
+|---|---|
+| **Google Calendar** | First choice for one host, one call type, and one calendar to check. Google supports an inline embed and a direct booking link. [Google’s embed guide](https://support.google.com/calendar/answer/10733297) |
+| **Cal.com** | Best alternative if you need multiple call types, need to check both work and personal calendars, or want more control over the embed’s appearance. The hosted individual plan is **$0/month**. It adds a separate scheduling account to manage. [Pricing](https://cal.com/pricing) · [Google Calendar setup](https://cal.com/help/quick-start/calendar) · [Embed options](https://cal.com/embed) |
+| **Calendly** | A good fit if you already use it. The **$0/month** plan includes one event type, one calendar connection, and website embeds. [Pricing](https://calendly.com/pricing/) · [Embed options](https://calendly.com/integration/embed) |
+
+Plan details checked January 1, 2027. Keeping `/book` as the URL you share lets you swap providers later by updating the embed and fallback link. Clients with existing bookings may still use the original provider’s links.
+
+**Set it up and verify it**
+
+1. In Google Calendar, create an appointment schedule. Set your hours, duration, minimum notice, and buffer. Enable **Check calendars for availability** and select Google Meet if you want video calls. Confirm you’re happy with the Google account name and photo clients will see. [Google’s setup guide](https://support.google.com/calendar/answer/10729749)
+2. In **Sharing options → Website embed → Inline booking page**, copy Google’s iframe into your Next.js `/book` page. Give the iframe a descriptive title and include an **Open booking page** link beneath it as a fallback. [Google’s embed guide](https://support.google.com/calendar/answer/10733297)
+3. Add a busy event during your booking hours, then open `/book` in a private window. Verify that slot is hidden. Book a different slot with an external email address, confirm it appears on your calendar at the right time and the client gets the invite, then cancel it and check that the slot reopens.
+
+I’d build a custom flow only if booking needs to enforce rules from your app, such as showing different slots to signed-in clients based on their account. Google’s API provides separate availability and event-creation calls, so your app would need to handle competing bookings and retries. For the page you described, the embed is enough. [Google Calendar API availability](https://developers.google.com/workspace/calendar/api/v3/reference/freebusy/query) · [Event creation](https://developers.google.com/workspace/calendar/api/v3/reference/events/insert)

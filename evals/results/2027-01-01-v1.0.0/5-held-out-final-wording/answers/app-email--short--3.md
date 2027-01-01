@@ -1,0 +1,9 @@
+**Start with Brevo Free if 300 is a firm daily ceiling. If 300 is an estimate and launch-day confirmations need to go out promptly, budget about $0.25–$0.30/month for Amazon SES instead.** SendGrid’s current free offer won’t cover your launch volume.
+
+| Option | Cost and fit |
+|---|---|
+| **Brevo Free** | **$0/month**, with 300 transactional emails per day and no trial expiration. At 300 you’ve used the entire day’s allowance. Brevo queues overflow, so the next confirmation or receipt can be delayed. [Brevo free-plan limits](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan) |
+| **Amazon SES à la carte** | **$0.24** for 2,400 emails in a 30-day month, or **$0.26** if one 80-email day becomes a 300-email launch day. That’s sending charges before any data or optional service fees. AWS requires production access approval, so request it before launch and check your approved quota. [AWS pricing](https://aws.amazon.com/ses/pricing/) · [Production access](https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html) |
+| **SendGrid** | Twilio announced the retirement of its ongoing free plan in May 2025. The **100 emails/day** you remember now applies to a **60-day trial**. Essentials starts at **$19.95/month**. [Twilio announcement](https://www.twilio.com/en-us/changelog/sendgrid-free-plan) · [SendGrid pricing](https://www.twilio.com/en-us/products/email-api/pricing) |
+
+Before launch, count **all** emails on the busiest day, including both confirmations and receipts for customers who sign up and buy. Authenticate your sending domain and trigger both flows from your Node app to test inboxes. Check that each message arrives once and that the confirmation link works. If the forecast leaves little room below 300 and a delayed confirmation would block sign-up, choose SES before launch. [Brevo transactional email setup](https://developers.brevo.com/docs/send-a-transactional-email)

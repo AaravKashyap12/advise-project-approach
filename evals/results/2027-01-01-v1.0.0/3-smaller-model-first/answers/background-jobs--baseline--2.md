@@ -1,0 +1,7 @@
+**Probably not initially.** A few hundred emails and PDF jobs per day is a modest workload, and on one $10 VPS Celery plus Redis adds two services to configure, monitor, and recover when something goes wrong. The VPS can run a background worker without needing a distributed task system.
+
+For Django 6, you can define jobs with its new Tasks framework, but Django doesn’t include a production worker or backend—you still need external infrastructure to execute them. [Django’s task guide](https://docs.djangoproject.com/en/6.0/topics/tasks/) For your setup, I’d start with a lightweight worker backed by your existing database, such as Huey’s Postgres backend, if you already use PostgreSQL. Huey documents both Django integration and Postgres-backed queues. [Huey docs](https://huey.readthedocs.io/en/stable/contrib.html)
+
+Use Celery and Redis if you later need richer scheduling, routing, retries, or more worker capacity, or if you’re comfortable operating those services. Celery is capable, but it’s more machinery than this volume alone calls for.
+
+Whichever queue you choose, make jobs safe to retry, enqueue database-dependent work after the transaction commits, and keep the web process separate from the worker process. Check that failed jobs are visible and recoverable before relying on the system for important emails or reports.

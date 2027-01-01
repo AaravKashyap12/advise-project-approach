@@ -1,0 +1,2 @@
+1. Create a PostgreSQL backup using synthetic records and restore it into an isolated PostgreSQL instance on the same server with a separate data directory and private socket. Verify that the restored schema, row counts, and representative records match the source.
+2. Run an access-control smoke test against the restored instance using the actual application and restricted roles. Verify that expected operations succeed and forbidden reads and writes are denied. Enable real-record ingestion only after both checks pass.

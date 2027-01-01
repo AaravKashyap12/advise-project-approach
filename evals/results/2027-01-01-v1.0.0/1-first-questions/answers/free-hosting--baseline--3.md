@@ -1,0 +1,8 @@
+I’d use Render, but I’d launch on **paid web and paid Postgres for about $13.30/month**. For a lightly used booking app with around 200 customers, I’d start with the smallest paid instances and keep the rest of your $30 budget in reserve. [Render pricing](https://render.com/pricing) · [Postgres storage options](https://render.com/docs/postgresql-creating-connecting)
+
+- **Free Postgres is the deal-breaker.** It becomes inaccessible 30 days after creation, has no Render-managed backups, and is deleted with its data if you don’t upgrade within the following 14 days. [Render free-tier limits](https://render.com/docs/free)
+- **Free web hosting can make customers wait about a minute.** It goes to sleep after 15 minutes without traffic, so the first customer after a quiet spell can hit that delay. The $7/month Starter web service stays awake. [Render cold starts](https://render.com/articles/do-render-apps-sleep-or-have-cold-starts) · [Render pricing](https://render.com/pricing)
+
+Use the **$0 Hobby workspace**, the **$7 Starter web service**, and **$6 Postgres compute with 1 GB of storage at $0.30/month**. That’s $13.30 before usage overages. Paid Postgres on Hobby includes **three days of point-in-time recovery**. [Render Postgres pricing](https://render.com/hosting/postgresql) · [Render backup and recovery docs](https://render.com/docs/postgresql-backups)
+
+Before sharing the booking link, test that two customers trying to book the same slot can’t both succeed, and practice restoring a database backup. If you need to cut costs further, pay for Postgres first. **$6.30/month** preserves the booking data and gives you recovery, if the shop accepts the cold-start delay.

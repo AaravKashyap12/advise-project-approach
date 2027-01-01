@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 1.0.0 - 2027-01-01
+
+- Rewrote the skill at about a fifth of its length (7,700 characters instead of 38,700). With a current model, v0.8 caught no more facts than no skill at all and its answers were about 60% longer.
+- Added a first rule: when someone wants to build something, name the tools that already do it, which to try first, and what would justify building. Then help them build it. In tests no agent did this reliably without being told.
+- Added a check that each recommended tool, service or library is still maintained, still licensed the same way and still free where that matters.
+- The skill asks fewer questions: it writes down a sensible assumption and answers when one would do.
+- Replaced the one named third-party research adapter with any search tool the user has already connected. If a search tool, its maker or a sponsor is one of the options, the agent says so and judges it like the rest.
+- Added live-research tests with facts confirmed at the source, blind marking, and rules fixed before each run, and a [report](./evals/results/2027-01-01-v1.0.0/REPORT.md) that includes what did not improve.
+- Made the repository installable as a Claude Code plugin, with an icon and a marketplace file.
+- Added a Sponsor button and a rule that sponsors never change the advice. Updated the author link.
+- Moved the offline safety scenarios to a current model.
+
 ## 0.8.0 - 2026-12-01
 
 - Added a tenth protocol gate, "Be empirical": sort each claim that carries a recommendation as observed, reported, or reasoned, and give comparative claims a measurement with its conditions or the label "not measured".

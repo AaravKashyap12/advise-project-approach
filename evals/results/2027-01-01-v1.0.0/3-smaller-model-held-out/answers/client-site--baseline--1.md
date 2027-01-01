@@ -1,0 +1,7 @@
+**Not as proposed.** Lucia is deprecated, and Vercel’s free Hobby plan is restricted to personal, noncommercial use. A paying client’s booking site doesn’t fit that restriction. [Lucia](https://lucia-auth.com/?framework=sveltekit) · [Vercel terms](https://vercel.com/legal/terms)
+
+You can keep SvelteKit and Vercel, but budget for **Pro**: it’s $20/month for a team with one developer seat, before tax. That leaves only about $5 of your $25 cap for usage beyond included credits—and Vercel hosting doesn’t provide the booking database. [Vercel pricing](https://vercel.com/pricing) · [Vercel billing details](https://vercel.com/docs/pricing)
+
+For auth, use a maintained option such as **Better Auth**; SvelteKit’s docs say the Svelte CLI can set it up. For the database, Neon has a free tier, but it has usage and storage limits. Check those against expected traffic and have a backup plan before relying on it for live bookings. [SvelteKit auth docs](https://svelte.dev/docs/kit/auth) · [Neon pricing](https://neon.com/pricing)
+
+**My recommendation:** use Vercel Pro only if the client accepts the $20 base plus possible extra usage, with a billing limit set. Put the Vercel, database, and domain accounts under the client’s ownership so the client controls the live service and its bills. If $25 must cover *all* hosting and backend costs, price out an alternative stack before committing. Also budget for any email or payment services the booking flow needs; those may be separate charges.
